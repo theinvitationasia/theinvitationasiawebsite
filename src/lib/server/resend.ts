@@ -52,7 +52,7 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 	const html = buildHtml(args);
 	const text = formatBody(args);
 
-	// Fire Slack notification in parallel; we never want it to block the user response.
+	// Fire Slack and applicant confirmation in parallel; neither blocks the response.
 	notifySlack(args, subject).catch((err) =>
 		console.error('[TIA] Slack notify failed (non-fatal):', err)
 	);
@@ -66,14 +66,23 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 	}
 
 	const resend = new Resend(apiKey);
-	const result = await resend.emails.send({
-		from,
-		to: [to],
-		subject,
-		html,
-		text,
-		replyTo: args.payload.email
-	});
+
+	// Send internal notification and applicant confirmation in parallel.
+	const [result] = await Promise.all([
+		resend.emails.send({
+			from,
+			to: [to],
+			subject,
+			html,
+			text,
+			replyTo: args.payload.email
+		}),
+		args.type === 'application'
+			? sendConfirmation(resend, from, args.payload).catch((err) =>
+					console.error('[TIA] Confirmation email failed (non-fatal):', err)
+				)
+			: Promise.resolve()
+	]);
 
 	if (result.error) {
 		console.error('[TIA] Resend error', result.error);
@@ -81,6 +90,69 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 	}
 
 	return { ok: true };
+}
+
+async function sendConfirmation(resend: Resend, from: string, payload: ApplicationPayload): Promise<void> {
+	const firstName = payload.basicInfo.preferredName || payload.basicInfo.fullName.split(' ')[0];
+
+	const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Invitation Asia</title>
+</head>
+<body style="margin:0;padding:0;background-color:${C.bone};font-family:Georgia,'Times New Roman',serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bone};">
+  <tr>
+    <td align="center" style="padding:40px 16px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
+
+        <!-- Logo -->
+        <tr>
+          <td style="padding-bottom:48px;border-bottom:1px solid ${C.rule};">
+            <a href="${SITE}" style="display:inline-block;text-decoration:none;">
+              <img src="${LOGO}" width="36" height="36" alt="The Invitation Asia" style="display:block;width:36px;height:36px;" />
+            </a>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:52px 0 48px;">
+            <p style="margin:0 0 32px;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;letter-spacing:0.01em;color:${C.smoke};">Dear ${escHtml(firstName)},</p>
+            <h1 style="margin:0 0 28px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:400;line-height:1.2;letter-spacing:-0.015em;color:${C.obsidian};">Your consideration<br><em>has been received.</em></h1>
+            <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">We read every application with care. Attendance is intentionally limited, and selection is made with room chemistry in mind: industries, backgrounds, perspectives, and personalities that make for genuinely memorable conversation.</p>
+            <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">Applications are reviewed on a rolling basis. Selected guests receive a personal message with all event details. If you do not hear from us, we hope to consider you for a future gathering.</p>
+            <p style="margin:40px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:400;font-style:italic;line-height:1.6;color:${C.obsidian};">Until then,<br>The Invitation Asia</p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:24px 0 48px;border-top:1px solid ${C.rule};">
+            <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">
+              <a href="${SITE}" style="color:${C.smoke};text-decoration:none;">${SITE.replace('https://', '')}</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>`;
+
+	const text = `Dear ${firstName},\n\nYour consideration has been received.\n\nWe read every application with care. Attendance is intentionally limited, and selection is made with room chemistry in mind: industries, backgrounds, perspectives, and personalities that make for genuinely memorable conversation.\n\nApplications are reviewed on a rolling basis. Selected guests receive a personal message with all event details. If you do not hear from us, we hope to consider you for a future gathering.\n\nUntil then,\nThe Invitation Asia\n\n${SITE}`;
+
+	await resend.emails.send({
+		from,
+		to: [payload.email],
+		subject: 'Your application, The Invitation Asia',
+		html,
+		text
+	});
 }
 
 async function notifySlack(args: SendArgs, subject: string): Promise<void> {
