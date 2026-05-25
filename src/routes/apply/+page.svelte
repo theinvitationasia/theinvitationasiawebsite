@@ -413,6 +413,7 @@
 		padding: var(--space-3) 0;
 		font-family: var(--font-body);
 		font-size: var(--text-base);
+		font-weight: 300;
 		color: var(--color-text);
 		border-bottom: 1px solid var(--color-rule);
 		transition: border-color var(--duration-fast) var(--ease-standard);
@@ -420,6 +421,7 @@
 
 	.basic-input::placeholder {
 		color: var(--color-smoke);
+		font-weight: 300;
 	}
 
 	.basic-input:focus-visible {
