@@ -26,6 +26,18 @@ type SendArgs =
 	| { type: 'application'; payload: ApplicationPayload };
 
 const FROM_DEFAULT = 'TIA Applications <hello@theinvitationasia.com>';
+const SITE = 'https://www.theinvitationasia.com';
+const LOGO = `${SITE}/brand/tia-mark-black.png`;
+
+// Brand colours (matches tokens.css, resolved for email clients)
+const C = {
+	bone: '#f5f2eb',
+	obsidian: '#0b0b0b',
+	olive: '#4a5244',
+	smoke: '#a7a29b',
+	rule: 'rgba(11,11,11,0.18)',
+	mutedText: '#4f4c47'
+};
 
 export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }> {
 	const apiKey = env.RESEND_API_KEY;
@@ -37,7 +49,8 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 			? 'New waitlist signup'
 			: `New application from ${args.payload.basicInfo.fullName || args.payload.email}`;
 
-	const body = formatBody(args);
+	const html = buildHtml(args);
+	const text = formatBody(args);
 
 	// Fire Slack notification in parallel; we never want it to block the user response.
 	notifySlack(args, subject).catch((err) =>
@@ -48,7 +61,7 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 		console.log('[TIA] RESEND_API_KEY not set, logging submission instead.');
 		console.log('[TIA] To:', to);
 		console.log('[TIA] Subject:', subject);
-		console.log('[TIA] Body:\n' + body);
+		console.log('[TIA] Body:\n' + text);
 		return { ok: true };
 	}
 
@@ -57,7 +70,8 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 		from,
 		to: [to],
 		subject,
-		text: body,
+		html,
+		text,
 		replyTo: args.payload.email
 	});
 
@@ -140,6 +154,160 @@ function buildApplicationBlocks(payload: ApplicationPayload, subject: string) {
 	}
 
 	return blocks;
+}
+
+function buildHtml(args: SendArgs): string {
+	const isWaitlist = args.type === 'waitlist';
+	const submitted = new Date().toLocaleString('en-US', {
+		month: 'long',
+		day: 'numeric',
+		year: 'numeric',
+		hour: '2-digit',
+		minute: '2-digit',
+		timeZone: 'Asia/Ho_Chi_Minh',
+		timeZoneName: 'short'
+	});
+
+	const bodyContent = isWaitlist
+		? buildWaitlistHtmlBody(args.payload as WaitlistPayload, submitted)
+		: buildApplicationHtmlBody(args.payload as ApplicationPayload, submitted);
+
+	return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Invitation Asia</title>
+</head>
+<body style="margin:0;padding:0;background-color:${C.bone};font-family:Georgia,'Times New Roman',serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bone};">
+  <tr>
+    <td align="center" style="padding:40px 16px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
+
+        <!-- Logo header -->
+        <tr>
+          <td style="padding-bottom:32px;border-bottom:1px solid ${C.rule};">
+            <a href="${SITE}" style="display:inline-block;text-decoration:none;">
+              <img src="${LOGO}" width="36" height="36" alt="The Invitation Asia" style="display:block;width:36px;height:36px;" />
+            </a>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        ${bodyContent}
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:32px 0 48px;border-top:1px solid ${C.rule};">
+            <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">
+              The Invitation Asia &nbsp;&middot;&nbsp; <a href="${SITE}" style="color:${C.smoke};text-decoration:none;">${SITE.replace('https://', '')}</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>`;
+}
+
+function buildWaitlistHtmlBody(payload: WaitlistPayload, submitted: string): string {
+	return `
+    <tr>
+      <td style="padding:36px 0 28px;">
+        <p style="margin:0 0 8px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:${C.smoke};">Waitlist</p>
+        <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2;letter-spacing:-0.01em;color:${C.obsidian};">New signup</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding-bottom:32px;">
+        ${htmlField('Email', `<a href="mailto:${payload.email}" style="color:${C.obsidian};text-decoration:none;">${payload.email}</a>`)}
+        ${htmlField('Submitted', submitted)}
+      </td>
+    </tr>`;
+}
+
+function buildApplicationHtmlBody(payload: ApplicationPayload, submitted: string): string {
+	const { basicInfo, email, answers } = payload;
+
+	const infoRows = [
+		htmlFieldRow('Full name', basicInfo.fullName, 'Preferred name', basicInfo.preferredName || 'None'),
+		htmlFieldRow('Email', `<a href="mailto:${email}" style="color:${C.obsidian};text-decoration:none;">${email}</a>`, 'Location', basicInfo.location),
+		htmlFieldRow('Occupation', basicInfo.occupation, 'Socials', basicInfo.socials),
+		htmlFieldRow('Website', basicInfo.website || 'None', 'Referred by', basicInfo.referrer || 'None'),
+	].join('');
+
+	const answerRows = answers.map(({ question, answer }) => `
+    <tr>
+      <td style="padding:24px 0;border-bottom:1px solid ${C.rule};">
+        <p style="margin:0 0 10px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">${escHtml(question)}</p>
+        <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:400;line-height:1.6;color:${C.obsidian};">${escHtml(answer)}</p>
+      </td>
+    </tr>`).join('');
+
+	return `
+    <tr>
+      <td style="padding:36px 0 28px;">
+        <p style="margin:0 0 8px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:${C.smoke};">Application &nbsp;&middot;&nbsp; ${submitted}</p>
+        <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2;letter-spacing:-0.01em;color:${C.obsidian};">${escHtml(basicInfo.fullName)}</h1>
+      </td>
+    </tr>
+
+    <!-- Basic info grid -->
+    <tr>
+      <td style="padding-bottom:8px;border-bottom:1px solid ${C.rule};">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          ${infoRows}
+        </table>
+      </td>
+    </tr>
+
+    <!-- Answers -->
+    <tr>
+      <td>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          ${answerRows}
+        </table>
+      </td>
+    </tr>`;
+}
+
+function htmlField(label: string, value: string): string {
+	return `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+    <tr>
+      <td>
+        <p style="margin:0 0 4px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">${escHtml(label)}</p>
+        <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;color:${C.obsidian};">${value}</p>
+      </td>
+    </tr>
+  </table>`;
+}
+
+function htmlFieldRow(label1: string, value1: string, label2: string, value2: string): string {
+	return `
+  <tr>
+    <td style="width:50%;padding:16px 24px 16px 0;border-bottom:1px solid ${C.rule};vertical-align:top;">
+      <p style="margin:0 0 4px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">${escHtml(label1)}</p>
+      <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:300;line-height:1.5;color:${C.obsidian};">${escHtml(value1)}</p>
+    </td>
+    <td style="width:50%;padding:16px 0 16px 0;border-bottom:1px solid ${C.rule};vertical-align:top;">
+      <p style="margin:0 0 4px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">${escHtml(label2)}</p>
+      <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:300;line-height:1.5;color:${C.obsidian};">${escHtml(value2)}</p>
+    </td>
+  </tr>`;
+}
+
+function escHtml(str: string): string {
+	return str
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/\n/g, '<br>');
 }
 
 function formatBody(args: SendArgs): string {
