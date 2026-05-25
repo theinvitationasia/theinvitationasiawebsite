@@ -1,0 +1,45 @@
+/*
+ * TIA local fonts.
+ * TAN Pearl and Aileron are delivered in the brand kit and self-hosted from /static/fonts.
+ * Cormorant Garamond and Inter come from Fontsource (imported in app.css).
+ */
+
+@font-face {
+	font-family: 'TAN Pearl';
+	src: url('/fonts/TAN-Pearl-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Aileron';
+	src: url('/fonts/Aileron-Light.otf') format('opentype');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Aileron';
+	src: url('/fonts/Aileron-Regular.otf') format('opentype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Aileron';
+	src: url('/fonts/Aileron-SemiBold.otf') format('opentype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Aileron';
+	src: url('/fonts/Aileron-Bold.otf') format('opentype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}

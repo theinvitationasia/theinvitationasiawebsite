@@ -1,0 +1,127 @@
+/*
+ * TIA design tokens.
+ * Components reference semantic tokens, never the primitive palette.
+ * Radius is 0 across the system. Buttons do not exist as a component family,
+ * the project uses ghost links and text CTAs only.
+ */
+
+:root {
+	/* Primitive palette (from brand kit) */
+	--color-bone: #f5f2eb;
+	--color-obsidian: #0b0b0b;
+	--color-olive: #4a5244;
+	--color-stone: #d7d1c7;
+	--color-smoke: #a7a29b;
+
+	/* Semantic surface tokens */
+	--color-bg: var(--color-bone);
+	--color-bg-inverse: var(--color-obsidian);
+	--color-bg-accent: var(--color-olive);
+
+	/* Semantic text tokens */
+	--color-text: var(--color-obsidian);
+	/* Muted text passes WCAG AA (4.5:1) on bone background. Smoke remains available
+	   for decorative non-text uses like the scroll cue line. */
+	--color-text-muted: color-mix(in srgb, var(--color-obsidian) 62%, var(--color-bone) 38%);
+	--color-text-on-inverse: var(--color-bone);
+	--color-text-on-accent: var(--color-bone);
+
+	/* Borders and rules */
+	--color-rule: color-mix(in srgb, var(--color-obsidian) 24%, transparent);
+	--color-rule-inverse: color-mix(in srgb, var(--color-bone) 32%, transparent);
+
+	/* Focus ring (used everywhere, single spec) */
+	--color-focus: var(--color-olive);
+	--focus-ring: 0 0 0 2px var(--color-bone), 0 0 0 4px var(--color-focus);
+	--focus-ring-inverse: 0 0 0 2px var(--color-obsidian), 0 0 0 4px var(--color-bone);
+
+	/* Radius (zero across the system, every edge is intentional) */
+	--radius-xs: 0;
+	--radius-sm: 0;
+	--radius-md: 0;
+	--radius-lg: 0;
+	--radius-xl: 0;
+	--radius-pill: 0;
+
+	/* Spacing scale (8px base) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+	--space-9: 96px;
+	--space-10: 128px;
+	--space-11: 160px;
+	--space-12: 200px;
+
+	/* Component heights (44px is the iOS tap target floor) */
+	--height-sm: 36px;
+	--height-md: 44px;
+	--height-lg: 56px;
+
+	/* Type stacks */
+	--font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+	--font-logo: 'TAN Pearl', 'Cormorant Garamond', serif;
+	--font-wordmark: 'Aileron', 'Inter Variable', system-ui, sans-serif;
+	--font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+	/* Type scale (modular scale 1.250, major third, editorial) */
+	--text-xs: 12px;
+	--text-sm: 14px;
+	--text-base: 16px;
+	--text-lg: 20px;
+	--text-xl: 25px;
+	--text-2xl: 31px;
+	--text-3xl: 39px;
+	--text-4xl: 49px;
+	--text-5xl: 61px;
+	--text-6xl: 76px;
+	--text-7xl: 95px;
+
+	/* Line heights */
+	--leading-display: 1.05;
+	--leading-headline: 1.15;
+	--leading-body: 1.6;
+	--leading-label: 1.2;
+
+	/* Tracking */
+	--tracking-display: -0.02em;
+	--tracking-body: 0;
+	--tracking-label: 0.16em;
+
+	/* Motion */
+	--duration-fast: 200ms;
+	--duration-base: 400ms;
+	--duration-slow: 800ms;
+	--duration-cinematic: 1200ms;
+	--duration-arrival: 4000ms;
+	--ease-standard: cubic-bezier(0.6, 0.01, 0.05, 1);
+	--ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+	--ease-arrival: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Layout */
+	--container-max: 1440px;
+	--container-narrow: 880px;
+	--gutter-mobile: 16px;
+	--gutter-tablet: 32px;
+	--gutter-desktop: 64px;
+}
+
+@media (min-width: 768px) {
+	:root {
+		/* Display sizes scale up on tablet and desktop */
+		--text-5xl: 72px;
+		--text-6xl: 96px;
+		--text-7xl: 128px;
+	}
+}
+
+@media (min-width: 1200px) {
+	:root {
+		--text-6xl: 112px;
+		--text-7xl: 152px;
+	}
+}
