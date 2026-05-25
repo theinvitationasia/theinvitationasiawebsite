@@ -85,8 +85,7 @@
 <style>
 	.stats {
 		position: relative;
-		/* Portrait-friendly: tall enough to show all 3 stats stacked with breathing room */
-		min-height: 70vh;
+		min-height: 130vw;
 		display: flex;
 		align-items: center;
 		padding: var(--space-10) var(--gutter-mobile);
@@ -150,7 +149,7 @@
 
 	@media (min-width: 768px) {
 		.stats {
-			min-height: unset;
+			min-height: 60vh;
 			padding: var(--space-10) var(--gutter-tablet);
 		}
 
