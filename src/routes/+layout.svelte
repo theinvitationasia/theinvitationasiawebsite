@@ -2,12 +2,21 @@
 	import '../app.css';
 	import { onMount, onDestroy } from 'svelte';
 	import { onNavigate } from '$app/navigation';
+	import { browser } from '$app/environment';
 	import { initSmoothScroll, destroySmoothScroll } from '$lib/scroll/lenis';
 	import ScrollProgress from '$lib/components/ScrollProgress.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
+	import LoadingScreen from '$lib/components/LoadingScreen.svelte';
 
 	let { children } = $props();
+
+	// Show loading screen only on the very first visit of a session
+	let showLoader = $state(browser ? !sessionStorage.getItem('tia-loaded') : false);
+
+	function onLoaderComplete() {
+		showLoader = false;
+	}
 
 	// Native View Transitions API for cross-route morphs.
 	// Gracefully degrades in browsers that do not support it (currently Firefox).
@@ -110,9 +119,13 @@
 	})}</script>`}
 </svelte:head>
 
+{#if showLoader}
+	<LoadingScreen onComplete={onLoaderComplete} />
+{/if}
+
 <ScrollProgress />
 
-<div class="app">
+<div class="app" class:content-hidden={showLoader}>
 	<SiteHeader delayMs={4400} />
 	<div class="app-body">
 		{@render children()}
@@ -125,6 +138,10 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 100dvh;
+	}
+
+	.content-hidden {
+		visibility: hidden;
 	}
 
 	.app-body {

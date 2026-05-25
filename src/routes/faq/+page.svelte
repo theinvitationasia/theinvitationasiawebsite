@@ -1,4 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { browser } from '$app/environment';
+	import { gsap } from 'gsap';
+
 	const FAQS = [
 		{
 			q: 'Is this a public event?',
@@ -18,7 +22,7 @@
 		},
 		{
 			q: 'What is the dress code?',
-			a: 'Elegant. Understated. Intentional. We encourage guests to dress in a way that feels refined, effortless, and aligned with the evening’s atmosphere.'
+			a: 'Elegant. Understated. Intentional. We encourage guests to dress in a way that feels refined, effortless, and aligned with the evening\'s atmosphere.'
 		},
 		{
 			q: 'Can I bring a guest?',
@@ -33,6 +37,67 @@
 			a: 'Not in the traditional sense. The Invitation Asia is designed around meaningful social environments where connection happens naturally. The room is the program.'
 		}
 	];
+
+	let openIndex = $state<number | null>(null);
+	let answerEls: HTMLDivElement[] = $state([]);
+	let innerEls: HTMLDivElement[] = $state([]);
+
+	const prefersReducedMotion = () =>
+		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function toggle(i: number) {
+		const wasOpen = openIndex === i;
+		const prev = openIndex;
+		openIndex = wasOpen ? null : i;
+
+		if (prefersReducedMotion()) return;
+
+		// Close the previously open item
+		if (prev !== null && prev !== i && answerEls[prev]) {
+			gsap.to(answerEls[prev], {
+				height: 0,
+				opacity: 0,
+				duration: 0.3,
+				ease: 'power2.inOut'
+			});
+		}
+
+		if (wasOpen) {
+			// Close current
+			gsap.to(answerEls[i], {
+				height: 0,
+				opacity: 0,
+				duration: 0.3,
+				ease: 'power2.inOut'
+			});
+		} else {
+			// Open current: measure natural height from inner div, then animate
+			const naturalHeight = innerEls[i]?.offsetHeight ?? 'auto';
+			gsap.fromTo(
+				answerEls[i],
+				{ height: 0, opacity: 0 },
+				{
+					height: naturalHeight,
+					opacity: 1,
+					duration: 0.45,
+					ease: 'power2.out',
+					onComplete: () => {
+						// Let browser reflow freely after animation
+						gsap.set(answerEls[i], { height: 'auto' });
+					}
+				}
+			);
+		}
+	}
+
+	onMount(() => {
+		// Initialise all answers collapsed (height 0, hidden from GSAP)
+		if (!prefersReducedMotion()) {
+			answerEls.forEach((el) => {
+				if (el) gsap.set(el, { height: 0, opacity: 0, overflow: 'hidden' });
+			});
+		}
+	});
 </script>
 
 <svelte:head>
@@ -48,17 +113,30 @@
 		<p class="eyebrow">Questions</p>
 		<h1 class="title"><em>Frequent</em> questions.</h1>
 
-		<div class="faq-list">
+		<div class="faq-list" role="list">
 			{#each FAQS as item, i (i)}
-				<details class="faq-item" name="faq">
-					<summary class="faq-summary">
+				<div class="faq-item" role="listitem">
+					<button
+						class="faq-summary"
+						aria-expanded={openIndex === i}
+						aria-controls={`faq-answer-${i}`}
+						onclick={() => toggle(i)}
+					>
 						<span class="faq-question">{item.q}</span>
-						<span class="faq-mark" aria-hidden="true">+</span>
-					</summary>
-					<div class="faq-answer">
-						<p>{item.a}</p>
+						<span class="faq-mark" aria-hidden="true" class:is-open={openIndex === i}>+</span>
+					</button>
+					<div
+						id={`faq-answer-${i}`}
+						class="faq-answer"
+						class:is-open={openIndex === i}
+						bind:this={answerEls[i]}
+						aria-hidden={openIndex !== i}
+					>
+						<div class="faq-answer-inner" bind:this={innerEls[i]}>
+							<p>{item.a}</p>
+						</div>
 					</div>
-				</details>
+				</div>
 			{/each}
 		</div>
 
@@ -132,17 +210,10 @@
 		gap: var(--space-5);
 		padding: var(--space-6) 0;
 		cursor: pointer;
-		list-style: none;
+		width: 100%;
+		text-align: left;
 		min-height: var(--height-md);
 		transition: color var(--duration-fast) var(--ease-standard);
-	}
-
-	/* Remove default disclosure triangle */
-	.faq-summary::-webkit-details-marker {
-		display: none;
-	}
-	.faq-summary::marker {
-		content: '';
 	}
 
 	.faq-summary:hover {
@@ -171,35 +242,38 @@
 			transform var(--duration-base) var(--ease-standard),
 			color var(--duration-fast) var(--ease-standard);
 		flex-shrink: 0;
+		line-height: 1;
 	}
 
-	.faq-item[open] .faq-mark {
+	.faq-mark.is-open {
 		transform: rotate(45deg);
 		color: var(--color-text);
 	}
 
 	.faq-answer {
-		padding-bottom: var(--space-6);
-		max-width: 56ch;
-		animation: faq-reveal var(--duration-base) var(--ease-standard);
+		overflow: hidden;
 	}
 
-	.faq-answer p {
+	/* No-JS / reduced-motion fallback: answers visible when is-open */
+	@media (prefers-reduced-motion: reduce) {
+		.faq-answer {
+			display: none;
+		}
+		.faq-answer.is-open {
+			display: block;
+		}
+	}
+
+	.faq-answer-inner {
+		padding-bottom: var(--space-6);
+		max-width: 56ch;
+	}
+
+	.faq-answer-inner p {
 		font-family: var(--font-body);
 		font-size: var(--text-base);
 		line-height: var(--leading-body);
 		color: var(--color-text);
-	}
-
-	@keyframes faq-reveal {
-		from {
-			opacity: 0;
-			transform: translateY(-4px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
 	}
 
 	.footnote {
@@ -244,15 +318,6 @@
 	@media (min-width: 1200px) {
 		.page {
 			padding-inline: var(--gutter-desktop);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.faq-answer {
-			animation: none;
-		}
-		.faq-mark {
-			transition: color var(--duration-fast) var(--ease-standard);
 		}
 	}
 </style>

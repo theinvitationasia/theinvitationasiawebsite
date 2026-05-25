@@ -65,6 +65,13 @@
 </script>
 
 <section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance">
+	<div class="bg-image" aria-hidden="true">
+		<picture>
+			<source srcset="/images/hero.avif" type="image/avif" />
+			<source srcset="/images/hero.webp" type="image/webp" />
+			<img src="/images/hero.jpg" alt="" />
+		</picture>
+	</div>
 	<dl class="inner">
 		{#each stats as stat, i (i)}
 			<div bind:this={itemEls[i]} class="stat">
@@ -77,13 +84,31 @@
 
 <style>
 	.stats {
+		position: relative;
 		padding: var(--space-9) var(--gutter-mobile);
-		background: var(--color-bg);
 		border-top: 1px solid var(--color-rule);
 		border-bottom: 1px solid var(--color-rule);
+		overflow: hidden;
+	}
+
+	.bg-image {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.bg-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 30%;
+		display: block;
+		filter: brightness(0.45) saturate(0.7);
 	}
 
 	.inner {
+		position: relative;
+		z-index: 1;
 		max-width: var(--container-narrow);
 		margin: 0 auto;
 		display: grid;
@@ -105,7 +130,7 @@
 		font-size: clamp(4rem, 10vw, 7rem);
 		line-height: 1;
 		letter-spacing: -0.03em;
-		color: var(--color-text);
+		color: var(--color-bone);
 	}
 
 	.label {
@@ -113,7 +138,7 @@
 		font-size: var(--text-xs);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-label);
-		color: var(--color-text-muted);
+		color: color-mix(in srgb, var(--color-bone) 70%, transparent);
 		margin: 0;
 	}
 

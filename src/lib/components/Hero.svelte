@@ -81,7 +81,7 @@
 <section class="hero" aria-label="Arrival">
 	<div class="hero-inner">
 		<div bind:this={logoEl} class="logo" aria-hidden="true">
-			<span class="logo-mark">tiA</span>
+			<img src="/images/TIA_Black.svg" alt="" class="logo-svg" />
 		</div>
 
 		<h1 bind:this={headlineEl} class="headline">
@@ -131,12 +131,10 @@
 		margin-bottom: var(--space-5);
 	}
 
-	.logo-mark {
-		font-family: var(--font-logo);
-		font-size: var(--text-5xl);
-		line-height: 1;
-		color: var(--color-text);
-		letter-spacing: -0.02em;
+	.logo-svg {
+		width: 72px;
+		height: 72px;
+		object-fit: contain;
 	}
 
 	.headline {
@@ -239,8 +237,9 @@
 			padding-inline: var(--gutter-tablet);
 		}
 
-		.logo-mark {
-			font-size: var(--text-5xl);
+		.logo-svg {
+			width: 96px;
+			height: 96px;
 		}
 
 		.headline {
@@ -267,8 +266,9 @@
 			padding-inline: var(--gutter-desktop);
 		}
 
-		.logo-mark {
-			font-size: var(--text-6xl);
+		.logo-svg {
+			width: 120px;
+			height: 120px;
 		}
 
 		.headline {
