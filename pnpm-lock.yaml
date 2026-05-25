@@ -20,9 +20,15 @@ importers:
       lenis:
         specifier: ^1.3.23
         version: 1.3.23
+      postal-mime:
+        specifier: ^2.7.4
+        version: 2.7.4
       resend:
         specifier: ^6.12.3
         version: 6.12.3
+      svix:
+        specifier: ^1.94.0
+        version: 1.94.0
     devDependencies:
       '@eslint/compat':
         specifier: ^2.0.4
@@ -1352,6 +1358,9 @@ packages:
   svix@1.92.2:
     resolution: {integrity: sha512-ZmuA3UVvlnF9EgxlzmPtF7CKjQb64Z6OFlyfdDfU0sdcC7dJa+3aOYX5B9mA+RS6ch1AxBa4UP/l6KmqfGtWBQ==}
 
+  svix@1.94.0:
+    resolution: {integrity: sha512-FuP5nJez1P/SeK+4zOBI8RrNhtrzMTBSvwuD4yGGsn+Af2yQazid6OwPu3fpZpMifOJxrJua0su/dYB5fe4v9Q==}
+
   tar@7.5.15:
     resolution: {integrity: sha512-dzGK0boVlC4W5QFuQN1EFSl3bIDYsk7Tj40U6eIBnK2k/8ml7TZ5agbI5j5+qnoVcAA+rNtBml8SEiLxZpNqRQ==}
     engines: {node: '>=18'}
@@ -2618,6 +2627,10 @@ snapshots:
       - '@typescript-eslint/types'
 
   svix@1.92.2:
+    dependencies:
+      standardwebhooks: 1.0.0
+
+  svix@1.94.0:
     dependencies:
       standardwebhooks: 1.0.0
 
