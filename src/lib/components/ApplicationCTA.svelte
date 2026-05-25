@@ -76,7 +76,7 @@
 	});
 </script>
 
-<section bind:this={sectionEl} class="cta-panel" aria-labelledby="cta-panel-headline">
+<section bind:this={sectionEl} class="cta-panel" aria-labelledby="cta-panel-headline" data-header-theme="dark">
 	<div class="inner">
 		<p bind:this={eyebrowEl} class="eyebrow">A first gathering</p>
 

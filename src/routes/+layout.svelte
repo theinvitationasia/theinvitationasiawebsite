@@ -126,7 +126,7 @@
 <ScrollProgress />
 
 <div class="app" class:content-hidden={showLoader}>
-	<SiteHeader delayMs={4400} />
+	<SiteHeader />
 	<div class="app-body">
 		{@render children()}
 	</div>

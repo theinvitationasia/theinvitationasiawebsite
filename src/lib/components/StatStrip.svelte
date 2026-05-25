@@ -64,7 +64,7 @@
 	});
 </script>
 
-<section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance">
+<section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance" data-header-theme="dark">
 	<div class="bg-image" aria-hidden="true">
 		<picture>
 			<source srcset="/images/Dining.avif" type="image/avif" />

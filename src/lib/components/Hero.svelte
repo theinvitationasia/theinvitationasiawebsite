@@ -78,7 +78,15 @@
 	});
 </script>
 
-<section class="hero" aria-label="Arrival">
+<section class="hero" aria-label="Arrival" data-header-theme="dark">
+	<div class="video-bg" aria-hidden="true">
+		<video autoplay muted loop playsinline>
+			<source src="/images/TIA_Hero_web.webm" type="video/webm" />
+			<source src="/images/TIA_Hero_web.mp4" type="video/mp4" />
+		</video>
+		<div class="video-overlay"></div>
+	</div>
+
 	<div class="hero-inner">
 		<div bind:this={logoEl} class="logo" aria-hidden="true">
 			<img src="/images/TIA_Black.svg" alt="" class="logo-svg" />
@@ -112,11 +120,37 @@
 		justify-content: center;
 		align-items: center;
 		padding: var(--space-9) var(--gutter-mobile) var(--space-10);
-		background: var(--color-bg);
 		overflow: hidden;
 	}
 
+	.video-bg {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.video-bg video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center center;
+		display: block;
+	}
+
+	.video-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to bottom,
+			rgba(11, 11, 11, 0.55) 0%,
+			rgba(11, 11, 11, 0.45) 60%,
+			rgba(11, 11, 11, 0.6) 100%
+		);
+	}
+
 	.hero-inner {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -135,6 +169,7 @@
 		width: 72px;
 		height: 72px;
 		object-fit: contain;
+		filter: invert(1);
 	}
 
 	.headline {
@@ -144,7 +179,7 @@
 		font-size: clamp(2.25rem, 7vw, 4.5rem);
 		line-height: 1.08;
 		letter-spacing: -0.015em;
-		color: var(--color-text);
+		color: var(--color-bone);
 		max-width: 16ch;
 	}
 
@@ -159,7 +194,7 @@
 		font-size: var(--text-xs);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-label);
-		color: var(--color-text);
+		color: color-mix(in srgb, var(--color-bone) 70%, transparent);
 		margin-top: var(--space-2);
 	}
 
@@ -167,7 +202,7 @@
 		display: block;
 		width: 64px;
 		height: 1px;
-		background: var(--color-text);
+		background: color-mix(in srgb, var(--color-bone) 40%, transparent);
 		margin-top: var(--space-2);
 	}
 
@@ -184,7 +219,7 @@
 		font-size: var(--text-xs);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-label);
-		color: var(--color-text);
+		color: var(--color-bone);
 		border-bottom: 1px solid transparent;
 		transition:
 			color var(--duration-fast) var(--ease-standard),
@@ -193,8 +228,8 @@
 	}
 
 	.cta:hover {
-		color: var(--color-olive);
-		border-bottom-color: var(--color-olive);
+		color: var(--color-bone);
+		border-bottom-color: color-mix(in srgb, var(--color-bone) 60%, transparent);
 		letter-spacing: 0.2em;
 	}
 
@@ -208,6 +243,7 @@
 		bottom: var(--space-6);
 		left: 50%;
 		transform: translateX(-50%);
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -220,14 +256,14 @@
 		font-size: 10px;
 		text-transform: uppercase;
 		letter-spacing: 0.24em;
-		color: var(--color-text-muted);
+		color: color-mix(in srgb, var(--color-bone) 50%, transparent);
 	}
 
 	.scroll-cue-line {
 		display: block;
 		width: 1px;
 		height: 32px;
-		background: var(--color-text-muted);
+		background: color-mix(in srgb, var(--color-bone) 40%, transparent);
 		transform-origin: top center;
 	}
 
@@ -283,6 +319,14 @@
 	@media (prefers-reduced-motion: reduce) {
 		.scroll-cue-line {
 			animation: none;
+		}
+
+		.video-bg video {
+			display: none;
+		}
+
+		.video-bg {
+			background: var(--color-obsidian);
 		}
 	}
 </style>
