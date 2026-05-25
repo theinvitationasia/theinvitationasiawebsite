@@ -55,7 +55,7 @@
 <div bind:this={screenEl} class="screen" aria-hidden="true">
 	<div class="inner">
 		<div bind:this={logoEl} class="logo">
-			<img src="/images/TIA_Black.svg" alt="The Invitation Asia" class="logo-svg" />
+			<img src="/brand/tia-mark-white.png" alt="The Invitation Asia" class="logo-svg" />
 		</div>
 		<div class="lines">
 			<p bind:this={line1El} class="line line-1">By invitation only.</p>
@@ -95,8 +95,6 @@
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		/* Invert so the black SVG shows white on dark background */
-		filter: invert(1);
 	}
 
 	.lines {

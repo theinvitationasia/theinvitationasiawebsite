@@ -85,7 +85,11 @@
 <style>
 	.stats {
 		position: relative;
-		padding: var(--space-9) var(--gutter-mobile);
+		/* Portrait-friendly: tall enough to show all 3 stats stacked with breathing room */
+		min-height: 70vh;
+		display: flex;
+		align-items: center;
+		padding: var(--space-10) var(--gutter-mobile);
 		border-top: 1px solid var(--color-rule);
 		border-bottom: 1px solid var(--color-rule);
 		overflow: hidden;
@@ -101,20 +105,22 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: center 30%;
+		/* Focus on the table / centre of the hero image */
+		object-position: center 50%;
 		display: block;
-		filter: brightness(0.45) saturate(0.7);
+		filter: brightness(0.4) saturate(0.65);
 	}
 
 	.inner {
 		position: relative;
 		z-index: 1;
+		width: 100%;
 		max-width: var(--container-narrow);
 		margin: 0 auto;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: var(--space-7);
-		justify-items: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-8);
 	}
 
 	.stat {
@@ -127,7 +133,7 @@
 	.number {
 		font-family: var(--font-display);
 		font-weight: 400;
-		font-size: clamp(4rem, 10vw, 7rem);
+		font-size: clamp(5rem, 18vw, 7rem);
 		line-height: 1;
 		letter-spacing: -0.03em;
 		color: var(--color-bone);
@@ -138,17 +144,19 @@
 		font-size: var(--text-xs);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-label);
-		color: color-mix(in srgb, var(--color-bone) 70%, transparent);
+		color: color-mix(in srgb, var(--color-bone) 65%, transparent);
 		margin: 0;
 	}
 
 	@media (min-width: 768px) {
 		.stats {
+			min-height: unset;
 			padding: var(--space-10) var(--gutter-tablet);
 		}
 
 		.inner {
-			grid-template-columns: repeat(3, 1fr);
+			flex-direction: row;
+			justify-content: space-around;
 			gap: var(--space-5);
 		}
 	}

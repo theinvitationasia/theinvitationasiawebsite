@@ -81,7 +81,7 @@
 <section class="hero" aria-label="Arrival">
 	<div class="hero-inner">
 		<div bind:this={logoEl} class="logo" aria-hidden="true">
-			<img src="/images/TIA_Black.svg" alt="" class="logo-svg" />
+			<img src="/brand/tia-mark-black.png" alt="" class="logo-svg" />
 		</div>
 
 		<h1 bind:this={headlineEl} class="headline">
