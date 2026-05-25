@@ -67,9 +67,9 @@
 <section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance">
 	<div class="bg-image" aria-hidden="true">
 		<picture>
-			<source srcset="/images/hero.avif" type="image/avif" />
-			<source srcset="/images/hero.webp" type="image/webp" />
-			<img src="/images/hero.jpg" alt="" />
+			<source srcset="/images/Dining.avif" type="image/avif" />
+			<source srcset="/images/Dining.webp" type="image/webp" />
+			<img src="/images/Dining.jpg" alt="" />
 		</picture>
 	</div>
 	<dl class="inner">
@@ -105,7 +105,7 @@
 		height: 100%;
 		object-fit: cover;
 		/* Focus on the table / centre of the hero image */
-		object-position: center 50%;
+		object-position: center center;
 		display: block;
 		filter: brightness(0.4) saturate(0.65);
 	}
