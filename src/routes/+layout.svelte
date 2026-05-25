@@ -44,8 +44,8 @@
 		property="og:description"
 		content="A private, application-only gathering for founders, creatives, investors, and tastemakers shaping culture across Asia. Da Nang, 2026."
 	/>
-	<meta property="og:url" content="https://theinvitation.asia" />
-	<meta property="og:image" content="https://theinvitation.asia/brand/tia-mark-black.png" />
+	<meta property="og:url" content="https://www.theinvitationasia.com" />
+	<meta property="og:image" content="https://www.theinvitationasia.com/brand/tia-mark-black.png" />
 	<meta property="og:locale" content="en_US" />
 
 	<meta name="twitter:card" content="summary_large_image" />
@@ -54,20 +54,20 @@
 		name="twitter:description"
 		content="A private, application-only gathering for founders, creatives, investors, and tastemakers shaping culture across Asia. Da Nang, 2026."
 	/>
-	<meta name="twitter:image" content="https://theinvitation.asia/brand/tia-mark-black.png" />
+	<meta name="twitter:image" content="https://www.theinvitationasia.com/brand/tia-mark-black.png" />
 
-	<link rel="canonical" href="https://theinvitation.asia" />
+	<link rel="canonical" href="https://www.theinvitationasia.com" />
 
 	{@html `<script type="application/ld+json">${JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'Organization',
-				'@id': 'https://theinvitation.asia/#organization',
+				'@id': 'https://www.theinvitationasia.com/#organization',
 				name: 'The Invitation Asia',
 				alternateName: 'TIA',
-				url: 'https://theinvitation.asia',
-				logo: 'https://theinvitation.asia/brand/tia-mark-black.png',
+				url: 'https://www.theinvitationasia.com',
+				logo: 'https://www.theinvitationasia.com/brand/tia-mark-black.png',
 				description:
 					'A curated, application-only private gathering for founders, creatives, investors, operators, and tastemakers shaping culture across Asia.',
 				email: 'hello@theinvitationasia.com',
@@ -75,15 +75,15 @@
 			},
 			{
 				'@type': 'WebSite',
-				'@id': 'https://theinvitation.asia/#website',
-				url: 'https://theinvitation.asia',
+				'@id': 'https://www.theinvitationasia.com/#website',
+				url: 'https://www.theinvitationasia.com',
 				name: 'The Invitation Asia',
-				publisher: { '@id': 'https://theinvitation.asia/#organization' },
+				publisher: { '@id': 'https://www.theinvitationasia.com/#organization' },
 				inLanguage: 'en'
 			},
 			{
 				'@type': 'Event',
-				'@id': 'https://theinvitation.asia/#event-da-nang-2026',
+				'@id': 'https://www.theinvitationasia.com/#event-da-nang-2026',
 				name: 'The Invitation Asia, Da Nang 2026',
 				description:
 					'The first gathering of The Invitation Asia. Three days of intimate dinners and considered conversation in Da Nang, Vietnam.',
@@ -99,11 +99,11 @@
 						addressCountry: 'VN'
 					}
 				},
-				organizer: { '@id': 'https://theinvitation.asia/#organization' },
+				organizer: { '@id': 'https://www.theinvitationasia.com/#organization' },
 				offers: {
 					'@type': 'Offer',
 					availability: 'https://schema.org/InviteOnly',
-					url: 'https://theinvitation.asia/apply'
+					url: 'https://www.theinvitationasia.com/apply'
 				}
 			}
 		]

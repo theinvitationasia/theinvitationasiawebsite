@@ -22,4 +22,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://theinvitation.asia/sitemap.xml
+Sitemap: https://www.theinvitationasia.com/sitemap.xml

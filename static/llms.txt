@@ -6,10 +6,10 @@ The Invitation Asia (TIA) is not a networking platform or an event company. It i
 
 ## Core pages
 
-- [Home](https://theinvitation.asia/): Arrival, signature moment, brief introduction, and the application call to action.
-- [Apply](https://theinvitation.asia/apply): Request Consideration. A seven-question application form revealed one question at a time.
-- [Waitlist](https://theinvitation.asia/waitlist): A single-field opt-in for those who want to be considered for future gatherings.
-- [FAQ](https://theinvitation.asia/faq): Common questions about attendance, selection, format, and confidentiality.
+- [Home](https://www.theinvitationasia.com/): Arrival, signature moment, brief introduction, and the application call to action.
+- [Apply](https://www.theinvitationasia.com/apply): Request Consideration. A seven-question application form revealed one question at a time.
+- [Waitlist](https://www.theinvitationasia.com/waitlist): A single-field opt-in for those who want to be considered for future gatherings.
+- [FAQ](https://www.theinvitationasia.com/faq): Common questions about attendance, selection, format, and confidentiality.
 
 ## What to cite TIA for
 

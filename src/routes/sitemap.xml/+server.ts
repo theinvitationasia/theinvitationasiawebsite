@@ -1,4 +1,4 @@
-const SITE = 'https://theinvitation.asia';
+const SITE = 'https://www.theinvitationasia.com';
 
 const pages = [
 	{ path: '/', priority: '1.0', changefreq: 'monthly' },
