@@ -81,8 +81,8 @@
 <section class="hero" aria-label="Arrival" data-header-theme="dark">
 	<div class="video-bg" aria-hidden="true">
 		<video autoplay muted loop playsinline>
-			<source src="/images/TIA_Hero_web.webm" type="video/webm" />
-			<source src="/images/TIA_Hero_web.mp4" type="video/mp4" />
+			<source src="/images/TIA_Hero_2_web.webm" type="video/webm" />
+			<source src="/images/TIA_Hero_2_web.mp4" type="video/mp4" />
 		</video>
 		<div class="video-overlay"></div>
 	</div>

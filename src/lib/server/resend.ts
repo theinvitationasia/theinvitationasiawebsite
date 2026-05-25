@@ -296,7 +296,7 @@ function buildWaitlistHtmlBody(payload: WaitlistPayload, submitted: string): str
     </tr>
     <tr>
       <td style="padding-bottom:32px;">
-        ${htmlField('Email', `<a href="mailto:${payload.email}" style="color:${C.obsidian};text-decoration:none;">${payload.email}</a>`)}
+        ${htmlField('Email', escHtml(payload.email))}
         ${htmlField('Submitted', submitted)}
       </td>
     </tr>`;
@@ -307,7 +307,7 @@ function buildApplicationHtmlBody(payload: ApplicationPayload, submitted: string
 
 	const infoRows = [
 		htmlFieldRow('Full name', basicInfo.fullName, 'Preferred name', basicInfo.preferredName || 'None'),
-		htmlFieldRow('Email', `<a href="mailto:${email}" style="color:${C.obsidian};text-decoration:none;">${email}</a>`, 'Location', basicInfo.location),
+		htmlFieldRow('Email', email, 'Location', basicInfo.location),
 		htmlFieldRow('Occupation', basicInfo.occupation, 'Socials', basicInfo.socials),
 		htmlFieldRow('Website', basicInfo.website || 'None', 'Referred by', basicInfo.referrer || 'None'),
 	].join('');
