@@ -3,17 +3,12 @@
 	import { browser } from '$app/environment';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let itemEls: HTMLElement[] = $state([]);
 
 	let ctx: gsap.Context | null = null;
-
-	const stats = [
-		{ number: '14', label: 'guests' },
-		{ number: '3', label: 'days' },
-		{ number: '1', label: 'room' }
-	];
 
 	const prefersReducedMotion = () =>
 		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,10 +68,10 @@
 		</picture>
 	</div>
 	<dl class="inner">
-		{#each stats as stat, i (i)}
+		{#each ([['14', $t.stats.guests], ['3', $t.stats.days], ['1', $t.stats.room]] as const) as [num, label], i (i)}
 			<div bind:this={itemEls[i]} class="stat">
-				<dt class="number">{stat.number}</dt>
-				<dd class="label">{stat.label}</dd>
+				<dt class="number">{num}</dt>
+				<dd class="label">{label}</dd>
 			</div>
 		{/each}
 	</dl>

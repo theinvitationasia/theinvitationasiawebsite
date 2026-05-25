@@ -8,6 +8,7 @@
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import LoadingScreen from '$lib/components/LoadingScreen.svelte';
+	import LangToggle from '$lib/components/LangToggle.svelte';
 
 	let { children } = $props();
 
@@ -132,6 +133,8 @@
 	</div>
 	<SiteFooter />
 </div>
+
+<LangToggle />
 
 <style>
 	.app {

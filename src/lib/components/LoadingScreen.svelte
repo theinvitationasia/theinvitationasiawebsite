@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
+	import { t } from '$lib/i18n/store';
 
 	let screenEl: HTMLElement;
 	let logoEl: HTMLElement;
@@ -58,9 +59,9 @@
 			<img src="/images/TIA_Black.svg" alt="The Invitation Asia" class="logo-svg" />
 		</div>
 		<div class="lines">
-			<p bind:this={line1El} class="line line-1">By invitation only.</p>
-			<p bind:this={line2El} class="line line-2">Asia, 2026.</p>
-			<p bind:this={line3El} class="line line-3">Are you on the list?</p>
+			<p bind:this={line1El} class="line line-1">{$t.loading.line1}</p>
+			<p bind:this={line2El} class="line line-2">{$t.loading.line2}</p>
+			<p bind:this={line3El} class="line line-3">{$t.loading.line3}</p>
 		</div>
 	</div>
 </div>

@@ -1,18 +1,19 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import type { ActionData } from './$types';
-	import { QUESTIONS, BASIC_INFO_FIELDS, type BasicInfo } from './questions';
+	import { BASIC_INFO_FIELDS, type BasicInfo } from './questions';
+	import { t } from '$lib/i18n/store';
 
 	let { form }: { form: ActionData } = $props();
 
 	// Step layout:
 	//   0                            = basic information (single screen, multiple fields)
-	//   1..QUESTIONS.length          = curated questions (one per screen)
-	//   QUESTIONS.length + 1         = email
+	//   1..questions.length          = curated questions (one per screen)
+	//   questions.length + 1         = email
 	const BASIC_INFO_STEP = 0;
 	const FIRST_QUESTION_STEP = 1;
-	const EMAIL_STEP = QUESTIONS.length + 1;
-	const TOTAL_STEPS = QUESTIONS.length + 2;
+	const EMAIL_STEP = $derived($t.apply.questions.length + 1);
+	const TOTAL_STEPS = $derived($t.apply.questions.length + 2);
 
 	let step = $state(0);
 	let basicInfo: BasicInfo = $state({
@@ -24,7 +25,7 @@
 		website: '',
 		referrer: ''
 	});
-	let answers: string[] = $state(QUESTIONS.map(() => ''));
+	let answers: string[] = $state(Array(8).fill(''));
 	let email = $state('');
 	let submitting = $state(false);
 	let transitioning = $state(false);
@@ -38,7 +39,7 @@
 	const currentQuestionIndex = $derived(step - FIRST_QUESTION_STEP);
 
 	const basicInfoComplete = $derived(
-		BASIC_INFO_FIELDS.filter((f) => f.required).every((f) => basicInfo[f.name].trim().length > 0)
+		BASIC_INFO_FIELDS.filter((f) => f.required).every((f) => (basicInfo[f.name] ?? '').trim().length > 0)
 	);
 
 	const canAdvance = $derived(
@@ -82,11 +83,8 @@
 </script>
 
 <svelte:head>
-	<title>Request Consideration, The Invitation Asia</title>
-	<meta
-		name="description"
-		content="Apply to The Invitation Asia. Attendance is intentionally limited. Every application is reviewed carefully."
-	/>
+	<title>{$t.apply.pageTitle}</title>
+	<meta name="description" content={$t.apply.pageDescription} />
 </svelte:head>
 
 <main class="page">
@@ -101,28 +99,19 @@
 	<section class="content">
 		{#if form?.success}
 			<div class="success">
-				<p class="success-eyebrow">Received</p>
+				<p class="success-eyebrow">{$t.apply.successEyebrow}</p>
 				<h1 class="success-headline">
-					<em>We have received</em> your application.
+					<em>{$t.apply.successHeadlineEm}</em> {$t.apply.successHeadlineRest}
 				</h1>
-				<p class="success-body">
-					Applications are reviewed on a rolling basis. Due to limited capacity, not all
-					applicants will receive invitations. Selected guests will receive a personal
-					confirmation message with additional event details.
-				</p>
+				<p class="success-body">{$t.apply.successBody}</p>
 				<p class="success-foot">
-					<a class="back-link inline" href="/">Return home</a>
+					<a class="back-link inline" href="/">{$t.apply.returnHome}</a>
 				</p>
 			</div>
 		{:else}
-			<p class="intro-eyebrow">Request Consideration</p>
-			<h1 class="intro-title"><em>Apply</em> to attend.</h1>
-			<p class="intro">
-				Attendance is intentionally limited. Every application is reviewed carefully to create
-				balanced room chemistry across industries, backgrounds, perspectives, and personalities.
-				Selection is not based solely on titles or achievements. Presence matters. Curiosity matters.
-				Conversation matters.
-			</p>
+			<p class="intro-eyebrow">{$t.apply.eyebrow}</p>
+			<h1 class="intro-title"><em>{$t.apply.titleEm}</em> to attend.</h1>
+			<p class="intro">{$t.apply.intro}</p>
 
 			<form
 				bind:this={formEl}
@@ -153,11 +142,11 @@
 				>
 					{#if isBasicInfoStep}
 						<div class="basic-info">
-							<h2 class="step-title"><em>First,</em> a little about you.</h2>
+							<h2 class="step-title"><em>{$t.apply.stepTitle}</em> {$t.apply.stepTitleRest}</h2>
 							<div class="basic-fields">
 								{#each BASIC_INFO_FIELDS as field, i (field.name)}
 									<label class="basic-field">
-										<span class="basic-label">{field.label}</span>
+										<span class="basic-label">{$t.apply.fields[field.name]}</span>
 										{#if i === 0}
 											<input
 												class="basic-input"
@@ -165,7 +154,7 @@
 												name={`${field.name}-edit`}
 												required={field.required}
 												autocomplete={field.autocomplete as never}
-												placeholder={field.placeholder ?? ''}
+												placeholder={($t.apply.placeholders as Record<string, string>)[field.name] ?? ''}
 												bind:value={basicInfo[field.name]}
 												bind:this={activeInputEl as HTMLInputElement}
 											/>
@@ -176,7 +165,7 @@
 												name={`${field.name}-edit`}
 												required={field.required}
 												autocomplete={field.autocomplete as never}
-												placeholder={field.placeholder ?? ''}
+												placeholder={($t.apply.placeholders as Record<string, string>)[field.name] ?? ''}
 												bind:value={basicInfo[field.name]}
 											/>
 										{/if}
@@ -186,7 +175,7 @@
 						</div>
 					{:else if isQuestionStep}
 						<label class="field">
-							<span class="question">{QUESTIONS[currentQuestionIndex]}</span>
+							<span class="question">{$t.apply.questions[currentQuestionIndex]}</span>
 							<textarea
 								class="answer"
 								rows="3"
@@ -194,12 +183,12 @@
 								bind:value={answers[currentQuestionIndex]}
 								bind:this={activeInputEl as HTMLTextAreaElement}
 								onkeydown={onKeydown}
-								placeholder="Take your time."
+								placeholder={$t.apply.answerPlaceholder}
 							></textarea>
 						</label>
 					{:else}
 						<label class="field">
-							<span class="question">Where can we reach you?</span>
+							<span class="question">{$t.apply.emailQuestion}</span>
 							<input
 								class="answer answer-email"
 								type="email"
@@ -209,18 +198,18 @@
 								onkeydown={onKeydown}
 								required
 								autocomplete="email"
-								placeholder="hello@example.com"
+								placeholder={$t.apply.emailPlaceholder}
 							/>
 						</label>
 					{/if}
 				</div>
 
 				{#if form?.invalidEmail}
-					<p class="error" role="alert">Please enter a valid email so we can reach you.</p>
+					<p class="error" role="alert">{$t.apply.errorEmail}</p>
 				{:else if form?.incomplete}
-					<p class="error" role="alert">A few answers are missing. Please scroll back and complete them.</p>
+					<p class="error" role="alert">{$t.apply.errorIncomplete}</p>
 				{:else if form?.serverError}
-					<p class="error" role="alert">Something went wrong on our end. Please try again in a moment.</p>
+					<p class="error" role="alert">{$t.apply.errorServer}</p>
 				{/if}
 
 				<div class="controls">
@@ -231,7 +220,7 @@
 						disabled={step === 0 || transitioning || submitting}
 						aria-label="Previous question"
 					>
-						Back
+						{$t.apply.back}
 					</button>
 					<button
 						type="button"
@@ -240,11 +229,11 @@
 						disabled={!canAdvance || transitioning || submitting}
 					>
 						{#if submitting}
-							Submitting
+							{$t.apply.submitting}
 						{:else if isEmailStep}
-							Submit application
+							{$t.apply.submit}
 						{:else}
-							Continue
+							{$t.apply.continue}
 						{/if}
 					</button>
 				</div>

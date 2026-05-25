@@ -3,6 +3,7 @@
 	import { browser } from '$app/environment';
 	import { gsap } from 'gsap';
 	import { SplitText } from 'gsap/SplitText';
+	import { t } from '$lib/i18n/store';
 
 	let logoEl: HTMLElement;
 	let headlineEl: HTMLHeadingElement;
@@ -93,20 +94,20 @@
 		</div>
 
 		<h1 bind:this={headlineEl} class="headline">
-			The room everyone wishes they were invited into.
+			{$t.hero.headline}
 		</h1>
 
-		<p bind:this={sublineEl} class="subline">Da Nang. 2026.</p>
+		<p bind:this={sublineEl} class="subline">{$t.hero.subline}</p>
 
 		<span bind:this={ruleEl} class="rule" aria-hidden="true"></span>
 
 		<p bind:this={ctaEl} class="cta-wrap">
-			<a class="cta" href="/apply">Request Consideration</a>
+			<a class="cta" href="/apply">{$t.hero.cta}</a>
 		</p>
 	</div>
 
 	<div bind:this={scrollCueEl} class="scroll-cue" aria-hidden="true">
-		<span class="scroll-cue-label">Scroll</span>
+		<span class="scroll-cue-label">{$t.hero.scroll}</span>
 		<span class="scroll-cue-line"></span>
 	</div>
 </section>

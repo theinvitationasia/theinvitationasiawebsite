@@ -3,18 +3,13 @@
 	import { browser } from '$app/environment';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let eyebrowEl: HTMLElement;
 	let lineEls: HTMLElement[] = $state([]);
 
 	let ctx: gsap.Context | null = null;
-
-	const lines = [
-		'Three days in Da Nang.',
-		'Intimate dinners. Long conversations.',
-		'Light programming. No phones in the room.'
-	];
 
 	const prefersReducedMotion = () =>
 		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,9 +71,9 @@
 
 <section bind:this={sectionEl} class="what" aria-labelledby="what-eyebrow">
 	<div class="inner">
-		<p bind:this={eyebrowEl} id="what-eyebrow" class="eyebrow">What to expect</p>
+		<p bind:this={eyebrowEl} id="what-eyebrow" class="eyebrow">{$t.whatToExpect.eyebrow}</p>
 		<div class="lines">
-			{#each lines as line, i (i)}
+			{#each ([$t.whatToExpect.headline, ...$t.whatToExpect.lines]) as line, i (i)}
 				<p bind:this={lineEls[i]} class="line">
 					<em>{line}</em>
 				</p>

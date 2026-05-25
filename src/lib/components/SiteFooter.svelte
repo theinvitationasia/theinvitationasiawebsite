@@ -1,33 +1,26 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/store';
 	const year = new Date().getFullYear();
-
-	const links = [
-		{ href: '/apply', label: 'Apply' },
-		{ href: '/waitlist', label: 'Waitlist' },
-		{ href: '/faq', label: 'Questions' }
-	];
 </script>
 
 <footer class="site-footer">
 	<div class="inner">
 		<a class="wordmark" href="/">
-			<span class="wordmark-mark" aria-hidden="true">tiA</span>
-			<span class="wordmark-text">The Invitation Asia</span>
+			<img src="/images/TIA_Black.svg" alt={$t.nav.brand} class="wordmark-logo" />
+			<span class="wordmark-text">{$t.nav.brand}</span>
 		</a>
 
 		<nav aria-label="Footer">
 			<ul class="links">
-				{#each links as link (link.href)}
-					<li>
-						<a class="link" href={link.href}>{link.label}</a>
-					</li>
-				{/each}
+				<li><a class="link" href="/apply">{$t.nav.apply}</a></li>
+				<li><a class="link" href="/waitlist">{$t.nav.waitlist}</a></li>
+				<li><a class="link" href="/faq">{$t.nav.questions}</a></li>
 			</ul>
 		</nav>
 
 		<p class="colophon">
-			<span class="colophon-line">Da Nang. 2026.</span>
-			<span class="colophon-line">© {year} The Invitation Asia.</span>
+			<span class="colophon-line">{$t.footer.subline}</span>
+			<span class="colophon-line">{$t.footer.copyright(year)}</span>
 		</p>
 	</div>
 </footer>
@@ -58,11 +51,10 @@
 		padding-block: var(--space-2);
 	}
 
-	.wordmark-mark {
-		font-family: var(--font-logo);
-		font-size: var(--text-3xl);
-		line-height: 1;
-		color: var(--color-text);
+	.wordmark-logo {
+		width: 28px;
+		height: 28px;
+		object-fit: contain;
 	}
 
 	.wordmark-text {
@@ -142,12 +134,8 @@
 
 		.wordmark {
 			flex-direction: row;
-			align-items: baseline;
+			align-items: center;
 			gap: var(--space-3);
-		}
-
-		.wordmark-mark {
-			font-size: var(--text-xl);
 		}
 
 		.links {

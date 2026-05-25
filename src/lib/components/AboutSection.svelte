@@ -4,6 +4,7 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { SplitText } from 'gsap/SplitText';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let eyebrowEl: HTMLElement;
@@ -12,12 +13,6 @@
 
 	let split: SplitText | null = null;
 	let ctx: gsap.Context | null = null;
-
-	const paragraphs = [
-		'Across Asia, there are extraordinary individuals building quietly. Founders creating meaningful companies. Creatives shaping culture. Investors seeking depth. Operators building ecosystems. Globally-minded people searching for conversations that feel increasingly rare.',
-		'Most events optimize for scale. We optimize for resonance. Every gathering is intentionally curated to create an atmosphere that feels elegant, emotionally intelligent, and naturally magnetic.',
-		'The Invitation Asia exists somewhere between a cultural salon, a private dinner, a modern members club, and a cinematic social experience. Not everyone is meant for the room. And that is precisely the point.'
-	];
 
 	const prefersReducedMotion = () =>
 		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,15 +77,15 @@
 
 <section bind:this={sectionEl} class="about" aria-labelledby="about-pullquote">
 	<div class="inner">
-		<p bind:this={eyebrowEl} class="eyebrow">A simple belief</p>
+		<p bind:this={eyebrowEl} class="eyebrow">{$t.about.eyebrow}</p>
 
 		<h2 bind:this={pullquoteEl} id="about-pullquote" class="pullquote">
-			The right room can change the trajectory of a life.
+			{$t.about.pullquote}
 		</h2>
 
 		<div class="body">
-			{#each paragraphs as paragraph, i (i)}
-				<p bind:this={paragraphEls[i]} class="paragraph">{paragraph}</p>
+			{#each (['p1', 'p2', 'p3'] as const) as key, i (key)}
+				<p bind:this={paragraphEls[i]} class="paragraph">{$t.about[key]}</p>
 			{/each}
 		</div>
 	</div>

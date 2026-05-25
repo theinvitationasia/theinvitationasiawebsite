@@ -2,43 +2,12 @@
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
 	import { gsap } from 'gsap';
-
-	const FAQS = [
-		{
-			q: 'Is this a public event?',
-			a: 'No. The Invitation Asia operates through a curated application and invitation system. Attendance is intentionally selective to preserve intimacy, chemistry, and experience quality.'
-		},
-		{
-			q: 'How are guests selected?',
-			a: 'Guests are selected based on a combination of alignment, energy, curiosity, professional background, social intelligence, and overall room balance. We intentionally curate across industries and perspectives.'
-		},
-		{
-			q: 'Is there a ticket price?',
-			a: 'Certain gatherings may require a contribution depending on venue, experience format, or collaboration partners. Selected guests will receive full details privately.'
-		},
-		{
-			q: 'Can I nominate someone?',
-			a: 'Yes. Thoughtful referrals are welcome. Exceptional people often know exceptional people.'
-		},
-		{
-			q: 'What is the dress code?',
-			a: 'Elegant. Understated. Intentional. We encourage guests to dress in a way that feels refined, effortless, and aligned with the evening\'s atmosphere.'
-		},
-		{
-			q: 'Can I bring a guest?',
-			a: 'Attendance is individually curated. If you would like someone to be considered, please submit their information separately for review.'
-		},
-		{
-			q: 'Will photography be present?',
-			a: 'Yes, selectively. Our visual documentation prioritises atmosphere, architecture, movement, and emotional realism rather than intrusive coverage.'
-		},
-		{
-			q: 'Is this networking?',
-			a: 'Not in the traditional sense. The Invitation Asia is designed around meaningful social environments where connection happens naturally. The room is the program.'
-		}
-	];
+	import { t } from '$lib/i18n/store';
 
 	let openIndex = $state<number | null>(null);
+
+	// Reset open item when language changes (indices stay the same but feels clean)
+	$effect(() => { $t; openIndex = null; });
 	let answerEls: HTMLDivElement[] = $state([]);
 	let innerEls: HTMLDivElement[] = $state([]);
 
@@ -101,20 +70,17 @@
 </script>
 
 <svelte:head>
-	<title>Questions, The Invitation Asia</title>
-	<meta
-		name="description"
-		content="Answers to common questions about The Invitation Asia. Who attends, how selection works, where and when, and what attendance involves."
-	/>
+	<title>{$t.faq.pageTitle}</title>
+	<meta name="description" content={$t.faq.pageDescription} />
 </svelte:head>
 
 <main class="page">
 	<section class="content">
-		<p class="eyebrow">Questions</p>
-		<h1 class="title"><em>Frequent</em> questions.</h1>
+		<p class="eyebrow">{$t.faq.eyebrow}</p>
+		<h1 class="title"><em>{$t.faq.titleEm}</em> {$t.faq.titleRest}</h1>
 
 		<div class="faq-list" role="list">
-			{#each FAQS as item, i (i)}
+			{#each $t.faq.items as item, i (i)}
 				<div class="faq-item" role="listitem">
 					<button
 						class="faq-summary"
@@ -141,7 +107,7 @@
 		</div>
 
 		<p class="footnote">
-			For anything else, write to us at
+			{$t.faq.footnote}
 			<a class="mailto" href="mailto:hello@theinvitationasia.com">hello@theinvitationasia.com</a>.
 		</p>
 	</section>

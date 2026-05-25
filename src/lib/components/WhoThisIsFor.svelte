@@ -4,6 +4,7 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { SplitText } from 'gsap/SplitText';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let eyebrowEl: HTMLElement;
@@ -14,15 +15,6 @@
 
 	let split: SplitText | null = null;
 	let ctx: gsap.Context | null = null;
-
-	const audiences = [
-		'A founder building something meaningful',
-		'A creative with taste and substance',
-		'An investor seeking exceptional people',
-		'An operator connecting industries and ideas',
-		'A culturally curious individual who values depth over performance',
-		'Someone who understands that energy matters as much as achievement'
-	];
 
 	const prefersReducedMotion = () =>
 		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,19 +83,16 @@
 
 <section bind:this={sectionEl} class="who" aria-labelledby="who-headline">
 	<div class="who-inner">
-		<p bind:this={eyebrowEl} class="eyebrow">Who this is for</p>
+		<p bind:this={eyebrowEl} class="eyebrow">{$t.whoFor.eyebrow}</p>
 
 		<h2 bind:this={headlineEl} id="who-headline" class="headline">
-			For the people the room needs.
+			{$t.whoFor.headline}
 		</h2>
 
-		<p bind:this={ledeEl} class="lede">
-			This may be for you if you are someone who values depth over performance, presence over
-			polish, and conversation over networking.
-		</p>
+		<p bind:this={ledeEl} class="lede">{$t.whoFor.intro}</p>
 
 		<ul class="audience">
-			{#each audiences as label, i}
+			{#each $t.whoFor.items as label, i}
 				<li bind:this={audienceEls[i]} class="audience-item">
 					<span class="audience-label">{label}</span>
 				</li>
@@ -111,7 +100,7 @@
 		</ul>
 
 		<p bind:this={closingEl} class="closing">
-			<em>Curated intentionally. Not publicly.</em>
+			<em>{$t.whoFor.cta}</em>
 		</p>
 	</div>
 </section>

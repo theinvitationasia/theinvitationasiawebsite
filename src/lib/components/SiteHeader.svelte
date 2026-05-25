@@ -3,15 +3,16 @@
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { getLenis } from '$lib/scroll/lenis';
+	import { t } from '$lib/i18n/store';
 
 	const isHome = $derived(page.url.pathname === '/');
 	const isCurrent = (path: string) => page.url.pathname === path;
 
-	const links = [
-		{ href: '/apply', label: 'Apply' },
-		{ href: '/waitlist', label: 'Waitlist' },
-		{ href: '/faq', label: 'Questions' }
-	];
+	const links = $derived([
+		{ href: '/apply', label: $t.nav.apply },
+		{ href: '/waitlist', label: $t.nav.waitlist },
+		{ href: '/faq', label: $t.nav.questions }
+	]);
 
 	let theme = $state<'dark' | 'light'>('dark');
 	let visible = $state(false);
@@ -74,8 +75,8 @@
 >
 	<div class="inner">
 		<a class="wordmark" href="/">
-			<img src="/images/TIA_Black.svg" alt="The Invitation Asia" class="wordmark-logo" />
-			<span class="wordmark-text">The Invitation Asia</span>
+			<img src="/images/TIA_Black.svg" alt={$t.nav.brand} class="wordmark-logo" />
+			<span class="wordmark-text">{$t.nav.brand}</span>
 		</a>
 		<nav aria-label="Primary">
 			<ul class="links">

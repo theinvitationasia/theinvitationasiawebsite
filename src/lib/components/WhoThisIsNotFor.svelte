@@ -3,6 +3,7 @@
 	import { browser } from '$app/environment';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let eyebrowEl: HTMLElement;
@@ -11,14 +12,6 @@
 	let closerEl: HTMLElement;
 
 	let ctx: gsap.Context | null = null;
-
-	const items = [
-		'Transactional networking',
-		'Self-promotion',
-		'Influencer culture',
-		'Loud luxury',
-		'Performative status'
-	];
 
 	const prefersReducedMotion = () =>
 		browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,20 +67,20 @@
 
 <section bind:this={sectionEl} class="not-for" aria-labelledby="not-for-headline">
 	<div class="inner">
-		<p bind:this={eyebrowEl} class="eyebrow">Who this is not for</p>
+		<p bind:this={eyebrowEl} class="eyebrow">{$t.whoNotFor.eyebrow}</p>
 
 		<h2 bind:this={headlineEl} id="not-for-headline" class="headline">
-			<em>Some rooms</em> are not built for performance.
+			<em>{$t.whoNotFor.headline}</em>
 		</h2>
 
 		<ul class="list">
-			{#each items as item, i (i)}
+			{#each $t.whoNotFor.items as item, i (i)}
 				<li bind:this={listEls[i]} class="item">{item}</li>
 			{/each}
 		</ul>
 
 		<p bind:this={closerEl} class="closer">
-			<em>The room matters. So does the energy within it.</em>
+			<em>{$t.whoNotFor.footnote}</em>
 		</p>
 	</div>
 </section>

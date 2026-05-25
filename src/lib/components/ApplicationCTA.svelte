@@ -4,6 +4,7 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { SplitText } from 'gsap/SplitText';
+	import { t } from '$lib/i18n/store';
 
 	let sectionEl: HTMLElement;
 	let eyebrowEl: HTMLElement;
@@ -78,25 +79,21 @@
 
 <section bind:this={sectionEl} class="cta-panel" aria-labelledby="cta-panel-headline" data-header-theme="dark">
 	<div class="inner">
-		<p bind:this={eyebrowEl} class="eyebrow">A first gathering</p>
+		<p bind:this={eyebrowEl} class="eyebrow">{$t.cta.eyebrow}</p>
 
 		<h2 bind:this={headlineEl} id="cta-panel-headline" class="headline">
-			Curated intentionally. Not publicly.
+			{$t.cta.headline}
 		</h2>
 
-		<p bind:this={bodyEl} class="body">
-			Attendance is intentionally limited. Every application is reviewed carefully to create
-			balanced room chemistry across industries, backgrounds, perspectives, and personalities.
-			Presence matters. Curiosity matters. Conversation matters.
-		</p>
+		<p bind:this={bodyEl} class="body">{$t.cta.body}</p>
 
 		<div bind:this={ctasEl} class="ctas">
-			<a class="cta cta-primary" href="/apply">Request Consideration</a>
-			<a class="cta cta-secondary" href="/waitlist">Join the Waitlist</a>
+			<a class="cta cta-primary" href="/apply">{$t.cta.apply}</a>
+			<a class="cta cta-secondary" href="/waitlist">{$t.cta.waitlist}</a>
 		</div>
 
 		<p bind:this={tertiaryEl} class="tertiary">
-			<a class="tertiary-link" href="/faq">Read frequent questions</a>
+			<a class="tertiary-link" href="/faq">{$t.cta.faq}</a>
 		</p>
 	</div>
 </section>
