@@ -14,10 +14,10 @@
 	let ctx: gsap.Context | null = null;
 
 	const logos = [
-		{ src: '/images/sponsors/Siluna.png', alt: 'Siluna' },
-		{ src: '/images/sponsors/ConnectBetter1.png', alt: 'ConnectBetter' },
-		{ src: '/images/sponsors/WalkaboutPathways.png', alt: 'Walkabout Pathways' },
-		{ src: '/images/sponsors/Sonder_Logo.png', alt: 'Sonder Digital' }
+		{ src: '/images/sponsors/Siluna.png', alt: 'Siluna', tall: false },
+		{ src: '/images/sponsors/ConnectBetter1.png', alt: 'ConnectBetter', tall: true },
+		{ src: '/images/sponsors/WalkaboutPathways.png', alt: 'Walkabout Pathways', tall: true },
+		{ src: '/images/sponsors/Sonder_Logo.png', alt: 'Sonder Digital', tall: false }
 	];
 
 	const prefersReducedMotion = () =>
@@ -78,7 +78,7 @@
 		<ul class="logos" aria-label="Partners">
 			{#each logos as logo, i (logo.src)}
 				<li bind:this={logoEls[i]} class="logo-item">
-					<img src={logo.src} alt={logo.alt} class="logo-img" />
+					<img src={logo.src} alt={logo.alt} class="logo-img" class:logo-img--tall={logo.tall} />
 				</li>
 			{/each}
 		</ul>
@@ -162,6 +162,11 @@
 		transition: filter 400ms var(--ease-standard);
 	}
 
+	.logo-img--tall {
+		height: 44px;
+		max-width: 44px;
+	}
+
 	.logo-item:hover .logo-img {
 		filter: grayscale(1) opacity(0.65);
 	}
@@ -178,6 +183,11 @@
 		.logo-img {
 			height: 32px;
 			max-width: 160px;
+		}
+
+		.logo-img--tall {
+			height: 52px;
+			max-width: 52px;
 		}
 	}
 
@@ -197,6 +207,11 @@
 		.logo-img {
 			height: 36px;
 			max-width: 180px;
+		}
+
+		.logo-img--tall {
+			height: 58px;
+			max-width: 58px;
 		}
 	}
 </style>
