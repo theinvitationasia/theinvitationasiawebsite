@@ -16,9 +16,9 @@
 	const logos = [
 		{ src: '/images/sponsors/Siluna.png', alt: 'Siluna', tall: false },
 		{ src: '/images/sponsors/ConnectBetter1.png', alt: 'ConnectBetter', tall: true },
+		{ src: '/images/sponsors/Sonder_Logo.png', alt: 'Sonder Digital', tall: false },
 		{ src: '/images/sponsors/WalkaboutPathways.png', alt: 'Walkabout Pathways', tall: true },
-		{ src: '/images/sponsors/OysterPalace.png', alt: 'Oyster Palace', tall: false },
-		{ src: '/images/sponsors/Sonder_Logo.png', alt: 'Sonder Digital', tall: false }
+		{ src: '/images/sponsors/OysterPalace.png', alt: 'Oyster Palace', tall: false }
 	];
 
 	const prefersReducedMotion = () =>
