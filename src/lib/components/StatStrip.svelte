@@ -62,6 +62,7 @@
 <section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance" data-header-theme="dark">
 	<div class="bg-image" aria-hidden="true">
 		<picture>
+			<source srcset="/images/DiningLandscape.png" media="(min-width: 768px)" />
 			<source srcset="/images/Dining.avif" type="image/avif" />
 			<source srcset="/images/Dining.webp" type="image/webp" />
 			<img src="/images/Dining.jpg" alt="" />
@@ -146,6 +147,10 @@
 		.stats {
 			min-height: 60vh;
 			padding: var(--space-10) var(--gutter-tablet);
+		}
+
+		.bg-image img {
+			object-position: center 40%;
 		}
 
 		.inner {
