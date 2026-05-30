@@ -88,6 +88,13 @@ export const translations = {
 			faq: 'Read frequent questions'
 		},
 
+		// Partners
+		partners: {
+			eyebrow: 'Presented with',
+			headline: 'The people behind the room.',
+			body: 'The Invitation Asia is made possible through the support of a small number of carefully chosen partners. Each shares our belief that the quality of a room is shaped by those who create the conditions for it.'
+		},
+
 		// Footer
 		footer: {
 			subline: 'Da Nang. 2026.',
@@ -275,6 +282,13 @@ export const translations = {
 			apply: 'Yêu cầu xem xét',
 			waitlist: 'Tham gia danh sách chờ',
 			faq: 'Đọc câu hỏi thường gặp'
+		},
+
+		// Partners
+		partners: {
+			eyebrow: 'Được trình bày cùng',
+			headline: 'Những người đứng sau căn phòng.',
+			body: 'The Invitation Asia được thực hiện nhờ sự hỗ trợ của một số đối tác được lựa chọn cẩn thận. Mỗi người đều chia sẻ niềm tin của chúng tôi rằng chất lượng của một căn phòng được định hình bởi những người tạo ra điều kiện cho nó.'
 		},
 
 		// Footer
