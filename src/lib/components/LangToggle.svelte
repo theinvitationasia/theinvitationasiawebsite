@@ -1,17 +1,57 @@
 <script lang="ts">
+	import { onMount, onDestroy } from 'svelte';
+	import { browser } from '$app/environment';
 	import { locale } from '$lib/i18n/store';
+	import { getLenis } from '$lib/scroll/lenis';
 	import type { Locale } from '$lib/i18n/translations';
 
-	function toggle() {
-		locale.update((l) => (l === 'en' ? 'vi' : 'en'));
-	}
+	let theme = $state<'dark' | 'light'>('dark');
+	let pollTimer: ReturnType<typeof setInterval> | null = null;
 
 	function setLocale(l: Locale) {
 		locale.set(l);
 	}
+
+	function detectTheme(scrollY: number) {
+		if (!browser) return;
+		// Sample the theme at the bottom-right corner of the viewport
+		const x = window.innerWidth - 1;
+		const y = window.innerHeight - 60;
+		const sections = document.querySelectorAll<HTMLElement>('[data-header-theme]');
+		let matched: 'dark' | 'light' = 'light';
+		sections.forEach((el) => {
+			const rect = el.getBoundingClientRect();
+			if (rect.top <= y && rect.bottom > y) {
+				matched = (el.dataset.headerTheme as 'dark' | 'light') ?? 'light';
+			}
+		});
+		theme = matched;
+	}
+
+	function onLenisScroll({ scroll }: { scroll: number }) {
+		detectTheme(scroll);
+	}
+
+	onMount(() => {
+		// Poll until Lenis is ready, then attach
+		pollTimer = setInterval(() => {
+			const lenis = getLenis();
+			if (lenis) {
+				clearInterval(pollTimer!);
+				pollTimer = null;
+				detectTheme(lenis.scroll);
+				lenis.on('scroll', onLenisScroll);
+			}
+		}, 50);
+	});
+
+	onDestroy(() => {
+		if (pollTimer) clearInterval(pollTimer);
+		getLenis()?.off('scroll', onLenisScroll);
+	});
 </script>
 
-<div class="lang-toggle" aria-label="Language selection">
+<div class="lang-toggle" class:is-dark={theme === 'dark'} class:is-light={theme === 'light'} aria-label="Language selection">
 	<button
 		class="lang-btn"
 		class:active={$locale === 'en'}
@@ -42,20 +82,41 @@
 		display: flex;
 		align-items: center;
 		gap: 2px;
-		background: rgba(255, 255, 255, 0.08);
 		backdrop-filter: blur(16px) saturate(1.4);
 		-webkit-backdrop-filter: blur(16px) saturate(1.4);
-		border: 1px solid rgba(255, 255, 255, 0.12);
 		border-radius: 999px;
 		padding: 4px 10px;
+		transition:
+			background 300ms var(--ease-standard),
+			border-color 300ms var(--ease-standard);
+	}
+
+	/* Dark background sections: light glass pill with bone text */
+	.lang-toggle.is-dark {
+		background: rgba(11, 11, 11, 0.25);
+		border: 1px solid rgba(255, 255, 255, 0.12);
+	}
+
+	/* Light background sections: dark glass pill with obsidian text */
+	.lang-toggle.is-light {
+		background: rgba(245, 242, 235, 0.55);
+		border: 1px solid rgba(11, 11, 11, 0.08);
 	}
 
 	.lang-sep {
 		font-family: var(--font-wordmark);
 		font-size: 10px;
-		color: color-mix(in srgb, currentColor 30%, transparent);
 		line-height: 1;
 		margin-inline: 2px;
+		transition: color 300ms var(--ease-standard);
+	}
+
+	.is-dark .lang-sep {
+		color: rgba(245, 242, 235, 0.3);
+	}
+
+	.is-light .lang-sep {
+		color: rgba(11, 11, 11, 0.25);
 	}
 
 	.lang-btn {
@@ -66,21 +127,38 @@
 		line-height: 1;
 		padding: 4px 2px;
 		min-height: 24px;
-		color: color-mix(in srgb, var(--color-bone) 45%, transparent);
-		transition: color 200ms var(--ease-standard);
+		transition: color 300ms var(--ease-standard);
 	}
 
-	.lang-btn.active {
+	/* Dark theme button colours */
+	.is-dark .lang-btn {
+		color: rgba(245, 242, 235, 0.45);
+	}
+
+	.is-dark .lang-btn.active {
 		color: var(--color-bone);
 	}
 
-	.lang-btn:hover:not(.active) {
-		color: color-mix(in srgb, var(--color-bone) 70%, transparent);
+	.is-dark .lang-btn:hover:not(.active) {
+		color: rgba(245, 242, 235, 0.7);
+	}
+
+	/* Light theme button colours */
+	.is-light .lang-btn {
+		color: rgba(11, 11, 11, 0.4);
+	}
+
+	.is-light .lang-btn.active {
+		color: var(--color-obsidian);
+	}
+
+	.is-light .lang-btn:hover:not(.active) {
+		color: rgba(11, 11, 11, 0.7);
 	}
 
 	.lang-btn:focus-visible {
 		outline: none;
-		box-shadow: var(--focus-ring-inverse);
+		box-shadow: var(--focus-ring);
 	}
 
 	@media (min-width: 768px) {
