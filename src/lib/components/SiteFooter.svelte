@@ -21,6 +21,12 @@
 		<p class="colophon">
 			<span class="colophon-line">{$t.footer.subline}</span>
 			<span class="colophon-line">{$t.footer.copyright(year)}</span>
+			<a
+				class="colophon-line colophon-credit"
+				href="https://sonder-digital.com"
+				target="_blank"
+				rel="noopener noreferrer"
+			>Designed by Sonder Digital</a>
 		</p>
 	</div>
 </footer>
@@ -117,6 +123,24 @@
 
 	.colophon-line {
 		display: block;
+	}
+
+	.colophon-credit {
+		color: var(--color-text-muted);
+		border-bottom: 1px solid transparent;
+		transition:
+			color var(--duration-fast) var(--ease-standard),
+			border-color var(--duration-fast) var(--ease-standard);
+	}
+
+	.colophon-credit:hover {
+		color: var(--color-text);
+		border-bottom-color: var(--color-text-muted);
+	}
+
+	.colophon-credit:focus-visible {
+		outline: none;
+		box-shadow: var(--focus-ring);
 	}
 
 	@media (min-width: 768px) {
