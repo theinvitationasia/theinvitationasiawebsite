@@ -8,10 +8,15 @@ type WaitlistPayload = {
 type BasicInfo = {
 	fullName: string;
 	preferredName: string;
-	socials: string;
-	location: string;
-	occupation: string;
+	dob: string;
+	city: string;
+	contact: string;
+	company: string;
+	role: string;
 	website: string;
+	linkedin: string;
+	facebook: string;
+	instagram: string;
 	referrer: string;
 };
 
@@ -52,7 +57,7 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 	const html = buildHtml(args);
 	const text = formatBody(args);
 
-	// Fire Slack and applicant confirmation in parallel; neither blocks the response.
+	// Fire Slack notify non-blocking
 	notifySlack(args, subject).catch((err) =>
 		console.error('[TIA] Slack notify failed (non-fatal):', err)
 	);
@@ -78,10 +83,12 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 			replyTo: args.payload.email
 		}),
 		args.type === 'application'
-			? sendConfirmation(resend, from, args.payload).catch((err) =>
+			? sendApplicationConfirmation(resend, from, args.payload).catch((err) =>
 					console.error('[TIA] Confirmation email failed (non-fatal):', err)
 				)
-			: Promise.resolve()
+			: sendWaitlistConfirmation(resend, from, args.payload).catch((err) =>
+					console.error('[TIA] Waitlist confirmation email failed (non-fatal):', err)
+				)
 	]);
 
 	if (result.error) {
@@ -92,7 +99,7 @@ export async function sendApplicationEmail(args: SendArgs): Promise<{ ok: true }
 	return { ok: true };
 }
 
-async function sendConfirmation(resend: Resend, from: string, payload: ApplicationPayload): Promise<void> {
+async function sendApplicationConfirmation(resend: Resend, from: string, payload: ApplicationPayload): Promise<void> {
 	const firstName = payload.basicInfo.preferredName || payload.basicInfo.fullName.split(' ')[0];
 
 	const html = `<!DOCTYPE html>
@@ -155,6 +162,69 @@ async function sendConfirmation(resend: Resend, from: string, payload: Applicati
 	});
 }
 
+async function sendWaitlistConfirmation(resend: Resend, from: string, payload: WaitlistPayload): Promise<void> {
+	const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Invitation Asia</title>
+</head>
+<body style="margin:0;padding:0;background-color:${C.bone};font-family:Georgia,'Times New Roman',serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bone};">
+  <tr>
+    <td align="center" style="padding:40px 16px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
+
+        <!-- Logo -->
+        <tr>
+          <td style="padding-bottom:48px;border-bottom:1px solid ${C.rule};">
+            <a href="${SITE}" style="display:inline-block;text-decoration:none;">
+              <img src="${LOGO}" width="36" height="36" alt="The Invitation Asia" style="display:block;width:36px;height:36px;" />
+            </a>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:52px 0 48px;">
+            <h1 style="margin:0 0 28px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:400;line-height:1.2;letter-spacing:-0.015em;color:${C.obsidian};">You are<br><em>on the list.</em></h1>
+            <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">Thank you for your interest in The Invitation Asia. You will be among the first to hear when our next gathering opens, and will receive early consideration for future experiences across Asia.</p>
+            <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">In the meantime, if you feel ready to apply for the current gathering, you are welcome to submit consideration at the link below.</p>
+            <p style="margin:32px 0 0;">
+              <a href="${SITE}/apply" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:${C.obsidian};border-bottom:1px solid ${C.obsidian};padding-bottom:2px;text-decoration:none;">Request Consideration</a>
+            </p>
+            <p style="margin:40px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:400;font-style:italic;line-height:1.6;color:${C.obsidian};">Until then,<br>The Invitation Asia</p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:24px 0 48px;border-top:1px solid ${C.rule};">
+            <p style="margin:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">
+              <a href="${SITE}" style="color:${C.smoke};text-decoration:none;">${SITE.replace('https://', '')}</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>`;
+
+	const text = `You are on the list.\n\nThank you for your interest in The Invitation Asia. You will be among the first to hear when our next gathering opens, and will receive early consideration for future experiences across Asia.\n\nIn the meantime, if you feel ready to apply for the current gathering, you are welcome to submit consideration at ${SITE}/apply.\n\nUntil then,\nThe Invitation Asia\n\n${SITE}`;
+
+	await resend.emails.send({
+		from,
+		to: [payload.email],
+		subject: 'You are on the list, The Invitation Asia',
+		html,
+		text
+	});
+}
+
 async function notifySlack(args: SendArgs, subject: string): Promise<void> {
 	const webhook = env.SLACK_WEBHOOK_URL;
 	if (!webhook) return;
@@ -199,30 +269,37 @@ function buildApplicationBlocks(payload: ApplicationPayload, subject: string) {
 				{ type: 'mrkdwn', text: `*Full name*\n${basicInfo.fullName}` },
 				{ type: 'mrkdwn', text: `*Preferred name*\n${basicInfo.preferredName || '_(none)_'}` },
 				{ type: 'mrkdwn', text: `*Email*\n${email}` },
-				{ type: 'mrkdwn', text: `*Location*\n${basicInfo.location}` },
-				{ type: 'mrkdwn', text: `*Occupation*\n${basicInfo.occupation}` },
-				{ type: 'mrkdwn', text: `*Socials*\n${basicInfo.socials}` }
+				{ type: 'mrkdwn', text: `*DOB*\n${basicInfo.dob}` },
+				{ type: 'mrkdwn', text: `*City*\n${basicInfo.city}` },
+				{ type: 'mrkdwn', text: `*Contact*\n${basicInfo.contact}` },
+				{ type: 'mrkdwn', text: `*Company*\n${basicInfo.company}` },
+				{ type: 'mrkdwn', text: `*Role*\n${basicInfo.role}` }
 			]
 		}
 	];
 
-	if (basicInfo.website || basicInfo.referrer) {
-		blocks.push({
-			type: 'section',
-			fields: [
-				{ type: 'mrkdwn', text: `*Website*\n${basicInfo.website || '_(none)_'}` },
-				{ type: 'mrkdwn', text: `*Referrer*\n${basicInfo.referrer || '_(none)_'}` }
-			]
-		});
-	}
+	const socials = [
+		basicInfo.website && `Website: ${basicInfo.website}`,
+		basicInfo.linkedin && `LinkedIn: ${basicInfo.linkedin}`,
+		basicInfo.facebook && `Facebook: ${basicInfo.facebook}`,
+		basicInfo.instagram && `Instagram: ${basicInfo.instagram}`,
+		basicInfo.referrer && `Referred by: ${basicInfo.referrer}`
+	].filter(Boolean).join('\n') || '_(none)_';
+
+	blocks.push({
+		type: 'section',
+		text: { type: 'mrkdwn', text: `*Links and referral*\n${socials}` }
+	});
 
 	blocks.push({ type: 'divider' });
 
 	for (const { question, answer } of answers) {
-		blocks.push({
-			type: 'section',
-			text: { type: 'mrkdwn', text: `*${question}*\n${answer}` }
-		});
+		if (answer) {
+			blocks.push({
+				type: 'section',
+				text: { type: 'mrkdwn', text: `*${question}*\n${answer}` }
+			});
+		}
 	}
 
 	return blocks;
@@ -307,12 +384,17 @@ function buildApplicationHtmlBody(payload: ApplicationPayload, submitted: string
 
 	const infoRows = [
 		htmlFieldRow('Full name', basicInfo.fullName, 'Preferred name', basicInfo.preferredName || 'None'),
-		htmlFieldRow('Email', email, 'Location', basicInfo.location),
-		htmlFieldRow('Occupation', basicInfo.occupation, 'Socials', basicInfo.socials),
-		htmlFieldRow('Website', basicInfo.website || 'None', 'Referred by', basicInfo.referrer || 'None'),
+		htmlFieldRow('Email', email, 'Date of birth', basicInfo.dob),
+		htmlFieldRow('City', basicInfo.city, 'WhatsApp / Zalo', basicInfo.contact),
+		htmlFieldRow('Company', basicInfo.company, 'Role', basicInfo.role),
+		htmlFieldRow('Website', basicInfo.website || 'None', 'LinkedIn', basicInfo.linkedin || 'None'),
+		htmlFieldRow('Facebook', basicInfo.facebook || 'None', 'Instagram', basicInfo.instagram || 'None'),
+		htmlFieldRow('Referred by', basicInfo.referrer || 'None', 'Submitted', submitted),
 	].join('');
 
-	const answerRows = answers.map(({ question, answer }) => `
+	const answerRows = answers
+		.filter(({ answer }) => answer)
+		.map(({ question, answer }) => `
     <tr>
       <td style="padding:24px 0;border-bottom:1px solid ${C.rule};">
         <p style="margin:0 0 10px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:${C.smoke};">${escHtml(question)}</p>
@@ -397,19 +479,26 @@ function formatBody(args: SendArgs): string {
 		`  Full name: ${basicInfo.fullName}`,
 		`  Preferred name: ${basicInfo.preferredName || '(none)'}`,
 		`  Email: ${email}`,
-		`  Socials: ${basicInfo.socials}`,
-		`  Location: ${basicInfo.location}`,
-		`  Occupation: ${basicInfo.occupation}`,
+		`  DOB: ${basicInfo.dob}`,
+		`  City: ${basicInfo.city}`,
+		`  Contact: ${basicInfo.contact}`,
+		`  Company: ${basicInfo.company}`,
+		`  Role: ${basicInfo.role}`,
 		`  Website: ${basicInfo.website || '(none)'}`,
+		`  LinkedIn: ${basicInfo.linkedin || '(none)'}`,
+		`  Facebook: ${basicInfo.facebook || '(none)'}`,
+		`  Instagram: ${basicInfo.instagram || '(none)'}`,
 		`  Referrer: ${basicInfo.referrer || '(none)'}`,
 		'',
 		'Answers:',
 		''
 	];
 	for (const { question, answer } of answers) {
-		lines.push(`Q: ${question}`);
-		lines.push(`A: ${answer}`);
-		lines.push('');
+		if (answer) {
+			lines.push(`Q: ${question}`);
+			lines.push(`A: ${answer}`);
+			lines.push('');
+		}
 	}
 	return lines.join('\n');
 }

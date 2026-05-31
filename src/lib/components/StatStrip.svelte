@@ -62,14 +62,14 @@
 <section bind:this={sectionEl} class="stats" aria-label="Gathering at a glance" data-header-theme="dark">
 	<div class="bg-image" aria-hidden="true">
 		<picture>
-			<source srcset="/images/DiningLandscape.png" media="(min-width: 768px)" />
+			<source srcset="/images/DiningLandscape.png" type="image/png" media="(min-width: 768px)" />
 			<source srcset="/images/Dining.avif" type="image/avif" />
 			<source srcset="/images/Dining.webp" type="image/webp" />
 			<img src="/images/Dining.jpg" alt="" />
 		</picture>
 	</div>
 	<dl class="inner">
-		{#each ([['14', $t.stats.guests], ['3', $t.stats.days], ['1', $t.stats.room]] as const) as [num, label], i (i)}
+		{#each ([['20', $t.stats.guests], ['1', $t.stats.nights], ['1', $t.stats.room]] as const) as [num, label], i (i)}
 			<div bind:this={itemEls[i]} class="stat">
 				<dt class="number">{num}</dt>
 				<dd class="label">{label}</dd>
@@ -128,7 +128,7 @@
 	.number {
 		font-family: var(--font-display);
 		font-weight: 400;
-		font-size: clamp(5rem, 18vw, 7rem);
+		font-size: clamp(6rem, 22vw, 10rem);
 		line-height: 1;
 		letter-spacing: -0.03em;
 		color: var(--color-bone);

@@ -19,13 +19,18 @@
 	let basicInfo: BasicInfo = $state({
 		fullName: '',
 		preferredName: '',
-		socials: '',
-		location: '',
-		occupation: '',
+		dob: '',
+		city: '',
+		contact: '',
+		company: '',
+		role: '',
 		website: '',
+		linkedin: '',
+		facebook: '',
+		instagram: '',
 		referrer: ''
 	});
-	let answers: string[] = $state(Array(8).fill(''));
+	let answers: string[] = $state(Array(10).fill(''));
 	let email = $state('');
 	let submitting = $state(false);
 	let transitioning = $state(false);
@@ -42,12 +47,15 @@
 		BASIC_INFO_FIELDS.filter((f) => f.required).every((f) => (basicInfo[f.name] ?? '').trim().length > 0)
 	);
 
+	// Last question (index 9) is optional — always allow advancing past it
+	const isOptionalQuestion = $derived(currentQuestionIndex === 9);
+
 	const canAdvance = $derived(
 		isBasicInfoStep
 			? basicInfoComplete
 			: isEmailStep
 				? email.trim().length > 0
-				: answers[currentQuestionIndex].trim().length > 0
+				: isOptionalQuestion || answers[currentQuestionIndex].trim().length > 0
 	);
 
 	function next() {
@@ -425,10 +433,14 @@
 			gap: var(--space-5) var(--space-7);
 		}
 
-		/* Single-column rows: socials (full width), website (full width), referrer (full width) */
-		.basic-field:nth-child(3),
-		.basic-field:nth-child(6),
-		.basic-field:nth-child(7) {
+		/* Full-width: dob+city pair stays as-is, but city question is long so span it */
+		/* contact (5), website (8), linkedin (9), facebook (10), instagram (11), referrer (12) */
+		.basic-field:nth-child(4),
+		.basic-field:nth-child(8),
+		.basic-field:nth-child(9),
+		.basic-field:nth-child(10),
+		.basic-field:nth-child(11),
+		.basic-field:nth-child(12) {
 			grid-column: 1 / -1;
 		}
 	}

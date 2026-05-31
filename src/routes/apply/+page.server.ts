@@ -17,10 +17,15 @@ export const actions: Actions = {
 		const basicInfo: BasicInfo = {
 			fullName: String(data.get('fullName') ?? '').trim(),
 			preferredName: String(data.get('preferredName') ?? '').trim(),
-			socials: String(data.get('socials') ?? '').trim(),
-			location: String(data.get('location') ?? '').trim(),
-			occupation: String(data.get('occupation') ?? '').trim(),
+			dob: String(data.get('dob') ?? '').trim(),
+			city: String(data.get('city') ?? '').trim(),
+			contact: String(data.get('contact') ?? '').trim(),
+			company: String(data.get('company') ?? '').trim(),
+			role: String(data.get('role') ?? '').trim(),
 			website: String(data.get('website') ?? '').trim(),
+			linkedin: String(data.get('linkedin') ?? '').trim(),
+			facebook: String(data.get('facebook') ?? '').trim(),
+			instagram: String(data.get('instagram') ?? '').trim(),
 			referrer: String(data.get('referrer') ?? '').trim()
 		};
 
@@ -36,7 +41,8 @@ export const actions: Actions = {
 			answer: String(data.get(`q${i}`) ?? '').trim()
 		}));
 
-		if (answers.some((a) => !a.answer)) {
+		// Last question (anything else) is optional — only require the first 9
+		if (answers.slice(0, 9).some((a) => !a.answer)) {
 			return fail(400, { incomplete: true });
 		}
 

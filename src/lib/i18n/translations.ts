@@ -67,14 +67,14 @@ export const translations = {
 		// Stat strip
 		stats: {
 			guests: 'guests',
-			days: 'days',
+			nights: 'nights',
 			room: 'room'
 		},
 
 		// What to expect
 		whatToExpect: {
 			eyebrow: 'What to expect',
-			headline: 'Three days in Da Nang.',
+			headline: 'One night in Da Nang.',
 			lines: ['Intimate dinners. Long conversations.', 'Light programming. No phones in the room.']
 		},
 
@@ -129,26 +129,36 @@ export const translations = {
 			fields: {
 				fullName: 'Full name',
 				preferredName: 'Preferred name',
-				socials: 'Instagram or LinkedIn',
-				location: 'City and country',
-				occupation: 'Occupation or industry',
-				website: 'Website or portfolio (optional)',
+				dob: 'Date of birth',
+				city: 'What city are you based in right now?',
+				contact: 'WhatsApp or Zalo',
+				company: 'Company or Organization',
+				role: 'Position / Role',
+				website: 'Website or Portfolio',
+				linkedin: 'LinkedIn',
+				facebook: 'Facebook',
+				instagram: 'Instagram',
 				referrer: 'Who referred you? (optional)'
 			},
 			placeholders: {
-				socials: '@yourhandle or linkedin.com/in/you',
-				location: 'Da Nang, Vietnam',
-				website: 'https://'
+				city: 'Da Nang, Vietnam',
+				contact: '+84 912 345 678',
+				website: 'https://',
+				linkedin: 'linkedin.com/in/you',
+				facebook: 'facebook.com/you',
+				instagram: '@yourhandle'
 			},
 			questions: [
-				'What kind of conversations energize you most?',
-				'What do you value in the rooms you choose to enter?',
-				'What makes someone unforgettable to you?',
 				'What are you currently building, exploring, or becoming?',
-				'What draws you to The Invitation Asia?',
+				'What idea, question, or topic has been occupying your mind recently?',
+				'What do you value in the rooms you choose to enter?',
+				'What kind of conversations energize you most?',
 				'What type of people do you naturally connect well with?',
+				'What makes someone unforgettable to you?',
+				'How do you hope people feel after meeting you?',
+				'What draws you to The Invitation Asia?',
 				'Tell us something about yourself that cannot be understood through your resume or social media.',
-				'How do you hope people feel after meeting you?'
+				'Is there anything else we should know, or do you have questions for us?'
 			]
 		},
 
@@ -263,14 +273,14 @@ export const translations = {
 		// Stat strip
 		stats: {
 			guests: 'khách',
-			days: 'ngày',
+			nights: 'đêm',
 			room: 'phòng'
 		},
 
 		// What to expect
 		whatToExpect: {
 			eyebrow: 'Những gì sẽ diễn ra',
-			headline: 'Ba ngày tại Đà Nẵng.',
+			headline: 'Một đêm tại Đà Nẵng.',
 			lines: ['Những bữa tối thân mật. Những cuộc trò chuyện dài.', 'Chương trình nhẹ nhàng. Không điện thoại trong phòng.']
 		},
 
@@ -325,26 +335,36 @@ export const translations = {
 			fields: {
 				fullName: 'Họ và tên',
 				preferredName: 'Tên ưa thích',
-				socials: 'Instagram hoặc LinkedIn',
-				location: 'Thành phố và quốc gia',
-				occupation: 'Nghề nghiệp hoặc ngành',
-				website: 'Trang web hoặc portfolio (tùy chọn)',
+				dob: 'Ngày sinh',
+				city: 'Bạn đang sống ở thành phố nào?',
+				contact: 'WhatsApp hoặc Zalo',
+				company: 'Công ty hoặc Tổ chức',
+				role: 'Chức vụ / Vai trò',
+				website: 'Trang web hoặc Portfolio',
+				linkedin: 'LinkedIn',
+				facebook: 'Facebook',
+				instagram: 'Instagram',
 				referrer: 'Ai đã giới thiệu bạn? (tùy chọn)'
 			},
 			placeholders: {
-				socials: '@tênhandle hoặc linkedin.com/in/ban',
-				location: 'Đà Nẵng, Việt Nam',
-				website: 'https://'
+				city: 'Đà Nẵng, Việt Nam',
+				contact: '+84 912 345 678',
+				website: 'https://',
+				linkedin: 'linkedin.com/in/ban',
+				facebook: 'facebook.com/ban',
+				instagram: '@tênhandle'
 			},
 			questions: [
-				'Những cuộc trò chuyện nào mang lại cho bạn nhiều năng lượng nhất?',
-				'Bạn coi trọng điều gì trong những căn phòng bạn chọn để bước vào?',
-				'Điều gì khiến ai đó trở nên khó quên đối với bạn?',
 				'Bạn đang xây dựng, khám phá hoặc trở thành điều gì hiện tại?',
-				'Điều gì thu hút bạn đến với The Invitation Asia?',
+				'Ý tưởng, câu hỏi hoặc chủ đề nào đang chiếm lĩnh tâm trí bạn gần đây?',
+				'Bạn coi trọng điều gì trong những căn phòng bạn chọn để bước vào?',
+				'Những cuộc trò chuyện nào mang lại cho bạn nhiều năng lượng nhất?',
 				'Bạn thường kết nối tốt với những người như thế nào?',
+				'Điều gì khiến ai đó trở nên khó quên đối với bạn?',
+				'Bạn mong muốn mọi người cảm thấy thế nào sau khi gặp bạn?',
+				'Điều gì thu hút bạn đến với The Invitation Asia?',
 				'Hãy kể cho chúng tôi nghe điều gì đó về bạn mà không thể hiểu qua CV hoặc mạng xã hội của bạn.',
-				'Bạn mong muốn mọi người cảm thấy thế nào sau khi gặp bạn?'
+				'Có điều gì khác chúng tôi nên biết, hoặc bạn có câu hỏi gì không?'
 			]
 		},
 

@@ -18,6 +18,25 @@
 			</ul>
 		</nav>
 
+		<ul class="social-links" aria-label="Social media">
+			<li>
+				<a class="social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+					<svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+					</svg>
+				</a>
+			</li>
+			<li>
+				<a class="social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+					<svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+						<circle cx="12" cy="12" r="4"/>
+						<circle cx="17.5" cy="6.5" r="0.01" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+					</svg>
+				</a>
+			</li>
+		</ul>
+
 		<p class="colophon">
 			<span class="colophon-line">{$t.footer.subline}</span>
 			<span class="colophon-line">{$t.footer.copyright(year)}</span>
@@ -123,6 +142,37 @@
 
 	.colophon-line {
 		display: block;
+	}
+
+	.social-links {
+		display: flex;
+		align-items: center;
+		gap: var(--space-5);
+	}
+
+	.social-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		color: var(--color-text-muted);
+		transition: color var(--duration-fast) var(--ease-standard);
+	}
+
+	.social-link:hover {
+		color: var(--color-text);
+	}
+
+	.social-link:focus-visible {
+		outline: none;
+		box-shadow: var(--focus-ring);
+		border-radius: 4px;
+	}
+
+	.social-icon {
+		width: 18px;
+		height: 18px;
 	}
 
 	.colophon-credit {
