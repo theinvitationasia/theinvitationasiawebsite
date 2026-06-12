@@ -42,6 +42,17 @@
 				}}
 			>
 				<label class="field">
+					<span class="field-label">Your name</span>
+					<input
+						class="field-input"
+						type="text"
+						name="name"
+						autocomplete="name"
+						placeholder="First and last name"
+					/>
+				</label>
+
+				<label class="field">
 					<span class="field-label">Your email</span>
 					<input
 						class="field-input"

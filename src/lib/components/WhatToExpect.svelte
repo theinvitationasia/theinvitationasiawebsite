@@ -73,7 +73,7 @@
 	<div class="inner">
 		<p bind:this={eyebrowEl} id="what-eyebrow" class="eyebrow">{$t.whatToExpect.eyebrow}</p>
 		<div class="lines">
-			{#each ([$t.whatToExpect.headline, ...$t.whatToExpect.lines]) as line, i (i)}
+			{#each $t.whatToExpect.lines as line, i (i)}
 				<p bind:this={lineEls[i]} class="line">
 					<em>{line}</em>
 				</p>

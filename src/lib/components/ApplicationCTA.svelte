@@ -82,14 +82,16 @@
 		<p bind:this={eyebrowEl} class="eyebrow">{$t.cta.eyebrow}</p>
 
 		<h2 bind:this={headlineEl} id="cta-panel-headline" class="headline">
-			{$t.cta.headline}
+			{#each $t.cta.headline.split('\n') as line, i (i)}
+				{#if i > 0}<br />{/if}{line}
+			{/each}
 		</h2>
 
 		<p bind:this={bodyEl} class="body">{$t.cta.body}</p>
 
 		<div bind:this={ctasEl} class="ctas">
 			<a class="cta cta-primary" href="/apply">{$t.cta.apply}</a>
-			<a class="cta cta-secondary" href="/waitlist">{$t.cta.waitlist}</a>
+			<a class="cta cta-secondary" href={$t.cta.nominateHref}>{$t.cta.nominate}</a>
 		</div>
 
 		<p bind:this={tertiaryEl} class="tertiary">

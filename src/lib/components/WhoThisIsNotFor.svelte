@@ -79,7 +79,7 @@
 			{/each}
 		</ul>
 
-		<p bind:this={closerEl} class="closer">
+		<p bind:this={closerEl} class="closer" style="white-space: pre-line;">
 			<em>{$t.whoNotFor.footnote}</em>
 		</p>
 	</div>

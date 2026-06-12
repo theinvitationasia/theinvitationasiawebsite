@@ -8,6 +8,7 @@
 	let logoEl: HTMLElement;
 	let headlineEl: HTMLHeadingElement;
 	let sublineEl: HTMLElement;
+	let microEl: HTMLElement;
 	let ruleEl: HTMLElement;
 	let ctaEl: HTMLElement;
 	let scrollCueEl: HTMLElement;
@@ -23,8 +24,8 @@
 
 		ctx = gsap.context(() => {
 			if (prefersReducedMotion()) {
-				gsap.set([logoEl, headlineEl, sublineEl, ruleEl, ctaEl, scrollCueEl], { opacity: 0 });
-				gsap.to([logoEl, headlineEl, sublineEl, ruleEl, ctaEl, scrollCueEl], {
+				gsap.set([logoEl, headlineEl, sublineEl, microEl, ruleEl, ctaEl, scrollCueEl], { opacity: 0 });
+				gsap.to([logoEl, headlineEl, sublineEl, microEl, ruleEl, ctaEl, scrollCueEl], {
 					opacity: 1,
 					duration: 0.4,
 					ease: 'power1.out',
@@ -37,7 +38,7 @@
 
 			gsap.set(logoEl, { opacity: 0, y: -8 });
 			gsap.set(split.words, { opacity: 0, y: '0.4em' });
-			gsap.set([sublineEl, ctaEl, scrollCueEl], { opacity: 0, y: 12 });
+			gsap.set([sublineEl, microEl, ctaEl, scrollCueEl], { opacity: 0, y: 12 });
 			gsap.set(ruleEl, { scaleX: 0, transformOrigin: 'left center', opacity: 1 });
 
 			const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
@@ -55,9 +56,10 @@
 					1.2
 				)
 				.to(sublineEl, { opacity: 1, y: 0, duration: 0.6 }, 2.6)
-				.to(ruleEl, { scaleX: 1, duration: 0.4, ease: 'power3.inOut' }, 3.0)
-				.to(ctaEl, { opacity: 1, y: 0, duration: 0.6 }, 3.4)
-				.to(scrollCueEl, { opacity: 1, y: 0, duration: 0.6 }, 4.0)
+				.to(microEl, { opacity: 1, y: 0, duration: 0.5 }, 3.1)
+				.to(ruleEl, { scaleX: 1, duration: 0.4, ease: 'power3.inOut' }, 3.4)
+				.to(ctaEl, { opacity: 1, y: 0, duration: 0.6 }, 3.8)
+				.to(scrollCueEl, { opacity: 1, y: 0, duration: 0.6 }, 4.4)
 				.to(
 					scrollCueEl.querySelector('.scroll-cue-line'),
 					{
@@ -98,6 +100,8 @@
 		</h1>
 
 		<p bind:this={sublineEl} class="subline">{$t.hero.subline}</p>
+
+		<p bind:this={microEl} class="micro-detail">{$t.hero.microDetail}</p>
 
 		<span bind:this={ruleEl} class="rule" aria-hidden="true"></span>
 
@@ -191,12 +195,20 @@
 	}
 
 	.subline {
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+		color: color-mix(in srgb, var(--color-bone) 80%, transparent);
+		max-width: 52ch;
+		margin-top: var(--space-2);
+	}
+
+	.micro-detail {
 		font-family: var(--font-wordmark);
 		font-size: var(--text-xs);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-label);
-		color: color-mix(in srgb, var(--color-bone) 70%, transparent);
-		margin-top: var(--space-2);
+		color: color-mix(in srgb, var(--color-bone) 55%, transparent);
 	}
 
 	.rule {

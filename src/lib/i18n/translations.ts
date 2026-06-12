@@ -19,8 +19,9 @@ export const translations = {
 
 		// Hero
 		hero: {
-			headline: 'The room everyone wishes they were invited into.',
-			subline: 'Da Nang. 2026.',
+			headline: 'The room everyone wishes they were invited to.',
+			subline: 'The Invitation Asia is a curated private gathering for ambitious, globally-minded individuals seeking meaningful connection, extraordinary conversation, and intentional chemistry. This is not networking. It\'s room chemistry.',
+			microDetail: '20 Guests · Invitation Only',
 			cta: 'Request Consideration',
 			scroll: 'Scroll'
 		},
@@ -36,32 +37,30 @@ export const translations = {
 
 		// Who this is for
 		whoFor: {
-			eyebrow: 'Who this is for',
+			eyebrow: 'Who This Is For',
 			headline: 'For the people the room needs.',
-			intro: 'This may be for you if you are someone who values depth over performance, presence over polish, and conversation over networking.',
+			intro: 'This may be for you if you value depth over performance, presence over polish, and conversation over networking.',
 			items: [
-				'A founder building something meaningful',
-				'A creative with taste and substance',
-				'An investor seeking exceptional people',
-				'An operator connecting industries and ideas',
-				'A culturally curious individual who values depth over performance',
-				'Someone who understands that energy matters as much as achievement'
+				'Founders building meaningful things',
+				'Creatives with taste and substance',
+				'Investors seeking exceptional people',
+				'Operators connecting industries and ideas'
 			],
 			cta: 'Curated intentionally. Not publicly.'
 		},
 
 		// Who this is not for
 		whoNotFor: {
-			eyebrow: 'Who this is not for',
+			eyebrow: 'Who This Is Not For',
 			headline: 'Some rooms are not built for performance.',
 			items: [
 				'Transactional networking',
 				'Self-promotion',
-				'Influencer culture',
+				'Social performance',
 				'Loud luxury',
 				'Performative status'
 			],
-			footnote: 'The room matters. So does the energy within it.'
+			footnote: 'The room matters.\nSo does the energy within it.'
 		},
 
 		// Stat strip
@@ -74,25 +73,32 @@ export const translations = {
 		// What to expect
 		whatToExpect: {
 			eyebrow: 'What to expect',
-			headline: 'One night in Da Nang.',
-			lines: ['Intimate dinners. Long conversations.', 'Light programming. No phones in the room.']
+			lines: [
+				'An evening in Da Nang.',
+				'Intimate dinners.',
+				'Long conversations.',
+				'Thoughtful introductions.',
+				'No phones in the room.'
+			]
 		},
 
 		// Application CTA
 		cta: {
 			eyebrow: 'A first gathering',
-			headline: 'Curated intentionally. Not publicly.',
-			body: 'Attendance is intentionally limited. Every application is reviewed carefully to create balanced room chemistry across industries, backgrounds, perspectives, and personalities. Presence matters. Curiosity matters. Conversation matters.',
+			headline: 'Compatibility isn\'t found.\nIt\'s curated.',
+			body: 'A private gathering for ambitious individuals seeking meaningful connection in extraordinary rooms.',
 			apply: 'Request Consideration',
+			nominate: 'Nominate Someone',
+			nominateHref: 'mailto:hello@theinvitationasia.com?subject=Nomination',
 			waitlist: 'Join the Waitlist',
 			faq: 'Read frequent questions'
 		},
 
 		// Partners
 		partners: {
-			eyebrow: 'Presented with',
+			eyebrow: 'Presented With',
 			headline: 'The people behind the room.',
-			body: 'The Invitation Asia is made possible through the support of a small number of carefully chosen partners. Each shares our belief that the quality of a room is shaped by those who create the conditions for it.'
+			body: 'The Invitation Asia is supported by a small number of carefully chosen partners who understand that meaningful experiences are never accidental.'
 		},
 
 		// Footer
@@ -162,46 +168,148 @@ export const translations = {
 			]
 		},
 
+		// Manifesto section
+		manifesto: {
+			eyebrow: 'Why We Built This',
+			body1: 'Modern life has made connection more accessible than ever, and meaningful connection increasingly rare.',
+			body2: 'The most ambitious people often spend years building companies, careers, and identities, while quietly struggling to find environments where genuine chemistry can exist naturally.',
+			list: [
+				'Networking became transactional.',
+				'Dating became performative.',
+				'Everything became optimised, filtered, and public.'
+			],
+			body3: 'We wanted to create something different.',
+			quote: 'The right room changes everything.',
+			body4: 'Not through volume.\nNot through algorithms.\nBut through intentional curation, emotional intelligence, and the energy created when remarkable people are placed in the same environment.',
+			body5: 'This is not speed dating.\nThis is not traditional networking.\nThis is a private social experience designed for people who value substance, presence, ambition, and genuine connection.',
+			closing: 'Some introductions stay with you.'
+		},
+
+		// Experience section
+		experience: {
+			eyebrow: 'The Experience',
+			steps: [
+				{
+					number: '01',
+					title: 'Apply for Consideration',
+					body: 'Every guest begins with a private application designed to help us understand not only what you do, but who you are.'
+				},
+				{
+					number: '02',
+					title: 'Intentional Review',
+					body: 'We carefully review each application to curate a balanced and compatible room dynamic across personality, ambition, communication style, and energy.'
+				},
+				{
+					number: '03',
+					title: 'Private Invitation',
+					body: 'Selected guests receive a private invitation with event details, timing, and preparation guidance.'
+				},
+				{
+					number: '04',
+					title: 'The Gathering',
+					body: 'An intimate evening designed around thoughtful introductions, elevated conversation, refined hospitality, and meaningful interaction.'
+				},
+				{
+					number: '05',
+					title: 'Beyond the Evening',
+					body: 'Some connections evolve into friendships, collaborations, partnerships, or simply unforgettable conversations.'
+				}
+			]
+		},
+
+		// Curators section
+		curators: {
+			eyebrow: 'The Curators Behind The Room',
+			intro: 'The Invitation Asia is built by founders, operators, and curators who believe extraordinary relationships begin with extraordinary environments. Designed at the intersection of culture, ambition, emotional intelligence, and hospitality, every detail of the experience is intentionally crafted, from the guest dynamic to the atmosphere of the room itself.',
+			team: [
+				{
+					name: 'Celeste Dayot',
+					title: 'Founder, Chief Experience Officer and Curator',
+					bio: 'Celeste leads the brand vision, guest experience, membership philosophy, and emotional architecture behind The Invitation Asia. From curation strategy to storytelling and atmosphere, she shapes the brand\'s identity and feeling, designing experiences centered on chemistry, presence, and meaningful human connection.'
+				},
+				{
+					name: 'Ami Ho',
+					title: 'Founder, Managing Director',
+					bio: 'Ami leads strategic partnerships, business development, and long-term growth for The Invitation Asia. With deep roots in Vietnam\'s business landscape, she oversees the operational and strategic infrastructure behind the experience while cultivating meaningful local and regional relationships.'
+				},
+				{
+					name: 'Vy Dang',
+					title: 'Business Development and Operations Manager',
+					bio: 'Vy supports partnerships, operational coordination, and guest experience logistics across The Invitation Asia. She helps ensure each gathering runs with intention, precision, and seamless hospitality from beginning to end.'
+				}
+			]
+		},
+
 		// FAQ page
 		faq: {
 			pageTitle: 'Questions, The Invitation Asia',
 			pageDescription: 'Answers to common questions about The Invitation Asia. Who attends, how selection works, where and when, and what attendance involves.',
 			eyebrow: 'Questions',
-			titleEm: 'Frequent',
-			titleRest: 'questions.',
+			titleEm: 'Questions',
+			titleRest: '',
+			subtext: 'A few things worth knowing before entering the room.',
 			footnote: 'For anything else, write to us at',
+			closingLine: 'Not everything meaningful happens publicly.',
 			items: [
 				{
-					q: 'Is this a public event?',
-					a: 'No. The Invitation Asia operates through a curated application and invitation system. Attendance is intentionally selective to preserve intimacy, chemistry, and experience quality.'
+					q: 'Is this a dating event?',
+					a: 'No. The Invitation Asia is a curated private social experience designed around meaningful connection, chemistry, and conversation. Meaningful personal connection may naturally emerge, but the experience itself is centered on human compatibility, intentional environments, and extraordinary room dynamics.'
+				},
+				{
+					q: 'Who attends?',
+					a: 'Our guests include founders, creatives, operators, investors, hospitality leaders, designers, cultural thinkers, and globally-minded individuals seeking more intentional social environments. While many guests come from ambitious and high-performing backgrounds, what matters most is depth, presence, emotional intelligence, and the ability to contribute meaningfully to the room.'
+				},
+				{
+					q: 'Why is there an application process?',
+					a: 'Intentional rooms require intentional curation. Every guest contributes to the atmosphere, chemistry, conversational dynamic, and overall energy of the experience. The application process helps us curate a balanced room across personalities, communication styles, perspectives, and ambition.'
 				},
 				{
 					q: 'How are guests selected?',
-					a: 'Guests are selected based on a combination of alignment, energy, curiosity, professional background, social intelligence, and overall room balance. We intentionally curate across industries and perspectives.'
+					a: 'Applications are reviewed individually with attention to communication style, energy, values, emotional intelligence, and compatibility within the room. We do not select the most impressive people. We select the most compatible ones.'
 				},
 				{
-					q: 'Is there a ticket price?',
-					a: 'Certain gatherings may require a contribution depending on venue, experience format, or collaboration partners. Selected guests will receive full details privately.'
+					q: 'Why is the experience private?',
+					a: 'Privacy creates a different quality of interaction. It allows guests to be more present, more open, and more authentic, without the pressure of performance, public validation, or mass-event culture.'
+				},
+				{
+					q: 'Is this only for people in business?',
+					a: 'No. While many guests are founders, operators, creatives, and investors, we also welcome individuals from hospitality, design, culture, media, wellness, and other fields who bring depth, perspective, curiosity, and presence into the room.'
 				},
 				{
 					q: 'Can I nominate someone?',
-					a: 'Yes. Thoughtful referrals are welcome. Exceptional people often know exceptional people.'
+					a: 'Yes. We welcome thoughtful nominations for individuals who align with the spirit, energy, and philosophy of The Invitation Asia.'
 				},
 				{
-					q: 'What is the dress code?',
-					a: "Elegant. Understated. Intentional. We encourage guests to dress in a way that feels refined, effortless, and aligned with the evening's atmosphere."
+					q: 'Can I bring someone with me?',
+					a: 'Attendance is individually curated and approved in advance. If you would like someone to be considered, we encourage submitting a thoughtful nomination.'
 				},
 				{
-					q: 'Can I bring a guest?',
-					a: 'Attendance is individually curated. If you would like someone to be considered, please submit their information separately for review.'
+					q: 'Are phones allowed?',
+					a: 'We encourage presence over performance. Some gatherings may include limited or no-phone moments in order to preserve intimacy, attention, and the quality of conversation within the room.'
 				},
 				{
-					q: 'Will photography be present?',
-					a: 'Yes, selectively. Our visual documentation prioritises atmosphere, architecture, movement, and emotional realism rather than intrusive coverage.'
+					q: 'Will photography be taken?',
+					a: 'The Invitation Asia is designed around presence, privacy, and authentic interaction. While limited editorial photography may occasionally be captured for brand documentation, the atmosphere of the room will always be prioritised over content creation.'
 				},
 				{
-					q: 'Is this networking?',
-					a: 'Not in the traditional sense. The Invitation Asia is designed around meaningful social environments where connection happens naturally. The room is the program.'
+					q: 'How many guests attend each gathering?',
+					a: 'Each experience is intentionally limited to approximately 20 guests in order to preserve intimacy, conversational quality, and meaningful interaction.'
+				},
+				{
+					q: 'Where are gatherings held?',
+					a: 'Gatherings are hosted in carefully selected venues across Asia, including private dining spaces, cultural venues, and boutique hospitality environments designed to encourage meaningful conversation and connection.'
+				},
+				{
+					q: 'Is there a dress code?',
+					a: 'We encourage elegant, intentional dressing that reflects the atmosphere of the evening. Refined. Effortless. Thoughtful.'
+				},
+				{
+					q: 'How much does the experience cost?',
+					a: 'Pricing varies depending on the format, venue, and nature of the gathering. Selected guests will receive full details upon invitation.'
+				},
+				{
+					q: 'What happens after I apply?',
+					a: 'Applications are reviewed carefully and individually. Selected guests will receive a private invitation with event details, next steps, and gathering information.'
 				}
 			]
 		}
@@ -226,7 +334,8 @@ export const translations = {
 		// Hero
 		hero: {
 			headline: 'Căn phòng mà ai cũng ao ước được mời vào.',
-			subline: 'Đà Nẵng. 2026.',
+			subline: 'The Invitation Asia là một buổi tụ họp riêng tư được tuyển chọn dành cho những cá nhân tham vọng, có tư duy toàn cầu đang tìm kiếm sự kết nối có ý nghĩa, cuộc trò chuyện phi thường và hóa học có chủ đích. Đây không phải là kết nối. Đây là hóa học của căn phòng.',
+			microDetail: '20 Khách · Chỉ theo lời mời',
 			cta: 'Yêu cầu xem xét',
 			scroll: 'Cuộn xuống'
 		},
@@ -242,32 +351,30 @@ export const translations = {
 
 		// Who this is for
 		whoFor: {
-			eyebrow: 'Dành cho ai',
+			eyebrow: 'Dành Cho Ai',
 			headline: 'Dành cho những người mà căn phòng cần.',
-			intro: 'Điều này có thể dành cho bạn nếu bạn là người coi trọng chiều sâu hơn màn trình diễn, sự hiện diện hơn vẻ ngoài, và trò chuyện hơn kết nối.',
+			intro: 'Điều này có thể dành cho bạn nếu bạn coi trọng chiều sâu hơn màn trình diễn, sự hiện diện hơn vẻ ngoài, và trò chuyện hơn kết nối.',
 			items: [
-				'Một nhà sáng lập đang xây dựng điều gì đó có ý nghĩa',
-				'Một người sáng tạo có gu và chiều sâu',
-				'Một nhà đầu tư tìm kiếm những người xuất sắc',
-				'Một người vận hành kết nối các ngành và ý tưởng',
-				'Một cá nhân tò mò về văn hóa và coi trọng chiều sâu hơn màn trình diễn',
-				'Người hiểu rằng năng lượng quan trọng không kém gì thành tích'
+				'Những nhà sáng lập đang xây dựng điều có ý nghĩa',
+				'Những người sáng tạo có gu và chiều sâu',
+				'Những nhà đầu tư tìm kiếm những người xuất sắc',
+				'Những người vận hành kết nối các ngành và ý tưởng'
 			],
 			cta: 'Tuyển chọn có chủ đích. Không công khai.'
 		},
 
 		// Who this is not for
 		whoNotFor: {
-			eyebrow: 'Không dành cho ai',
+			eyebrow: 'Không Dành Cho Ai',
 			headline: 'Một số căn phòng không được xây dựng cho màn trình diễn.',
 			items: [
 				'Kết nối giao dịch',
 				'Tự quảng cáo',
-				'Văn hóa người ảnh hưởng',
+				'Màn trình diễn xã hội',
 				'Xa xỉ ồn ào',
 				'Địa vị phô trương'
 			],
-			footnote: 'Căn phòng quan trọng. Năng lượng bên trong nó cũng vậy.'
+			footnote: 'Căn phòng quan trọng.\nNăng lượng bên trong nó cũng vậy.'
 		},
 
 		// Stat strip
@@ -280,25 +387,32 @@ export const translations = {
 		// What to expect
 		whatToExpect: {
 			eyebrow: 'Những gì sẽ diễn ra',
-			headline: 'Một đêm tại Đà Nẵng.',
-			lines: ['Những bữa tối thân mật. Những cuộc trò chuyện dài.', 'Chương trình nhẹ nhàng. Không điện thoại trong phòng.']
+			lines: [
+				'Một buổi tối tại Đà Nẵng.',
+				'Những bữa tối thân mật.',
+				'Những cuộc trò chuyện dài.',
+				'Những giới thiệu chu đáo.',
+				'Không điện thoại trong phòng.'
+			]
 		},
 
 		// Application CTA
 		cta: {
 			eyebrow: 'Buổi tụ họp đầu tiên',
-			headline: 'Tuyển chọn có chủ đích. Không công khai.',
-			body: 'Số lượng tham dự có chủ đích giới hạn. Mỗi đơn đăng ký được xem xét cẩn thận để tạo ra sự cân bằng trong phòng giữa các ngành, nền tảng, quan điểm và cá tính. Sự hiện diện quan trọng. Sự tò mò quan trọng. Cuộc trò chuyện quan trọng.',
+			headline: 'Sự tương hợp không được tìm thấy.\nNó được tuyển chọn.',
+			body: 'Một buổi tụ họp riêng tư dành cho những cá nhân tham vọng đang tìm kiếm sự kết nối có ý nghĩa trong những căn phòng phi thường.',
 			apply: 'Yêu cầu xem xét',
+			nominate: 'Đề cử ai đó',
+			nominateHref: 'mailto:hello@theinvitationasia.com?subject=Nomination',
 			waitlist: 'Tham gia danh sách chờ',
 			faq: 'Đọc câu hỏi thường gặp'
 		},
 
 		// Partners
 		partners: {
-			eyebrow: 'Được trình bày cùng',
+			eyebrow: 'Được Trình Bày Cùng',
 			headline: 'Những người đứng sau căn phòng.',
-			body: 'The Invitation Asia được thực hiện nhờ sự hỗ trợ của một số đối tác được lựa chọn cẩn thận. Mỗi người đều chia sẻ niềm tin của chúng tôi rằng chất lượng của một căn phòng được định hình bởi những người tạo ra điều kiện cho nó.'
+			body: 'The Invitation Asia được hỗ trợ bởi một số đối tác được lựa chọn cẩn thận, những người hiểu rằng những trải nghiệm có ý nghĩa không bao giờ là ngẫu nhiên.'
 		},
 
 		// Footer
@@ -368,46 +482,148 @@ export const translations = {
 			]
 		},
 
+		// Manifesto section
+		manifesto: {
+			eyebrow: 'Tại Sao Chúng Tôi Xây Dựng Điều Này',
+			body1: 'Cuộc sống hiện đại đã làm cho kết nối trở nên dễ tiếp cận hơn bao giờ hết, và kết nối có ý nghĩa ngày càng hiếm hoi.',
+			body2: 'Những người tham vọng nhất thường dành nhiều năm xây dựng công ty, sự nghiệp và bản sắc, trong khi âm thầm vật lộn để tìm kiếm những môi trường nơi hóa học thực sự có thể tồn tại tự nhiên.',
+			list: [
+				'Kết nối trở nên giao dịch.',
+				'Hẹn hò trở nên trình diễn.',
+				'Mọi thứ đều được tối ưu hóa, lọc và công khai.'
+			],
+			body3: 'Chúng tôi muốn tạo ra điều gì đó khác biệt.',
+			quote: 'Đúng căn phòng thay đổi tất cả.',
+			body4: 'Không phải qua khối lượng.\nKhông phải qua thuật toán.\nMà qua sự tuyển chọn có chủ đích, trí tuệ cảm xúc, và năng lượng được tạo ra khi những người phi thường được đặt trong cùng một môi trường.',
+			body5: 'Đây không phải hẹn hò tốc độ.\nĐây không phải kết nối truyền thống.\nĐây là một trải nghiệm xã hội riêng tư được thiết kế cho những người coi trọng bản chất, sự hiện diện, tham vọng và kết nối thực sự.',
+			closing: 'Một số giới thiệu sẽ ở lại với bạn mãi mãi.'
+		},
+
+		// Experience section
+		experience: {
+			eyebrow: 'Trải Nghiệm',
+			steps: [
+				{
+					number: '01',
+					title: 'Đăng Ký Xem Xét',
+					body: 'Mỗi khách bắt đầu với đơn đăng ký riêng tư được thiết kế để giúp chúng tôi hiểu không chỉ bạn làm gì, mà còn bạn là ai.'
+				},
+				{
+					number: '02',
+					title: 'Xem Xét Có Chủ Đích',
+					body: 'Chúng tôi xem xét cẩn thận từng đơn đăng ký để tuyển chọn một động lực phòng cân bằng và tương thích trên tính cách, tham vọng, phong cách giao tiếp và năng lượng.'
+				},
+				{
+					number: '03',
+					title: 'Lời Mời Riêng Tư',
+					body: 'Những khách được chọn nhận được lời mời riêng tư với thông tin sự kiện, thời gian và hướng dẫn chuẩn bị.'
+				},
+				{
+					number: '04',
+					title: 'Buổi Tụ Họp',
+					body: 'Một buổi tối thân mật được thiết kế xung quanh những giới thiệu chu đáo, cuộc trò chuyện nâng cao, sự hiếu khách tinh tế và tương tác có ý nghĩa.'
+				},
+				{
+					number: '05',
+					title: 'Sau Buổi Tối',
+					body: 'Một số kết nối phát triển thành tình bạn, hợp tác, quan hệ đối tác, hoặc đơn giản là những cuộc trò chuyện khó quên.'
+				}
+			]
+		},
+
+		// Curators section
+		curators: {
+			eyebrow: 'Những Người Tuyển Chọn Đứng Sau Căn Phòng',
+			intro: 'The Invitation Asia được xây dựng bởi các nhà sáng lập, người vận hành và người tuyển chọn tin rằng những mối quan hệ phi thường bắt đầu từ những môi trường phi thường. Được thiết kế tại giao điểm của văn hóa, tham vọng, trí tuệ cảm xúc và sự hiếu khách, mọi chi tiết của trải nghiệm đều được tạo ra có chủ đích.',
+			team: [
+				{
+					name: 'Celeste Dayot',
+					title: 'Nhà Sáng Lập, Giám Đốc Trải Nghiệm và Tuyển Chọn',
+					bio: 'Celeste dẫn dắt tầm nhìn thương hiệu, trải nghiệm khách, triết lý thành viên và kiến trúc cảm xúc đằng sau The Invitation Asia. Từ chiến lược tuyển chọn đến kể chuyện và bầu không khí, cô định hình bản sắc và cảm xúc của thương hiệu.'
+				},
+				{
+					name: 'Ami Ho',
+					title: 'Nhà Sáng Lập, Giám Đốc Điều Hành',
+					bio: 'Ami dẫn dắt quan hệ đối tác chiến lược, phát triển kinh doanh và tăng trưởng dài hạn cho The Invitation Asia. Với nền tảng sâu trong môi trường kinh doanh Việt Nam, cô giám sát cơ sở hạ tầng vận hành và chiến lược.'
+				},
+				{
+					name: 'Vy Dang',
+					title: 'Quản Lý Phát Triển Kinh Doanh và Vận Hành',
+					bio: 'Vy hỗ trợ quan hệ đối tác, phối hợp vận hành và logistics trải nghiệm khách trên toàn The Invitation Asia. Cô giúp đảm bảo mỗi buổi tụ họp diễn ra với sự chủ đích, chính xác và sự hiếu khách liền mạch.'
+				}
+			]
+		},
+
 		// FAQ page
 		faq: {
 			pageTitle: 'Câu hỏi, The Invitation Asia',
-			pageDescription: 'Giải đáp các câu hỏi thường gặp về The Invitation Asia. Ai tham dự, cách tuyển chọn, địa điểm và thời gian, và những gì việc tham dự liên quan.',
+			pageDescription: 'Giải đáp các câu hỏi thường gặp về The Invitation Asia.',
 			eyebrow: 'Câu hỏi',
 			titleEm: 'Câu hỏi',
-			titleRest: 'thường gặp.',
+			titleRest: '',
+			subtext: 'Một vài điều đáng biết trước khi bước vào phòng.',
 			footnote: 'Với bất kỳ điều gì khác, hãy viết cho chúng tôi tại',
+			closingLine: 'Không phải mọi điều có ý nghĩa đều xảy ra công khai.',
 			items: [
 				{
-					q: 'Đây có phải là sự kiện công khai không?',
-					a: 'Không. The Invitation Asia hoạt động thông qua hệ thống đơn đăng ký và lời mời được tuyển chọn. Việc tham dự có chủ đích chọn lọc để bảo tồn sự thân mật, hóa học và chất lượng trải nghiệm.'
+					q: 'Đây có phải là sự kiện hẹn hò không?',
+					a: 'Không. The Invitation Asia là một trải nghiệm xã hội riêng tư được tuyển chọn xung quanh kết nối, hóa học và cuộc trò chuyện có ý nghĩa. Kết nối cá nhân có ý nghĩa có thể tự nhiên nảy sinh, nhưng bản thân trải nghiệm được tập trung vào sự tương hợp của con người, môi trường có chủ đích và động lực phòng phi thường.'
+				},
+				{
+					q: 'Ai tham dự?',
+					a: 'Khách của chúng tôi bao gồm các nhà sáng lập, người sáng tạo, người vận hành, nhà đầu tư, lãnh đạo khách sạn, nhà thiết kế, nhà tư tưởng văn hóa và những cá nhân có tư duy toàn cầu đang tìm kiếm môi trường xã hội có chủ đích hơn.'
+				},
+				{
+					q: 'Tại sao có quy trình đăng ký?',
+					a: 'Những căn phòng có chủ đích đòi hỏi sự tuyển chọn có chủ đích. Mỗi khách đóng góp vào bầu không khí, hóa học, động lực trò chuyện và năng lượng tổng thể của trải nghiệm.'
 				},
 				{
 					q: 'Khách được chọn như thế nào?',
-					a: 'Khách được chọn dựa trên sự kết hợp của sự đồng điệu, năng lượng, sự tò mò, nền tảng chuyên môn, trí tuệ xã hội và sự cân bằng tổng thể của căn phòng. Chúng tôi có chủ đích tuyển chọn đa ngành và đa quan điểm.'
+					a: 'Đơn đăng ký được xem xét riêng lẻ với sự chú ý đến phong cách giao tiếp, năng lượng, giá trị, trí tuệ cảm xúc và sự tương thích trong phòng. Chúng tôi không chọn những người ấn tượng nhất. Chúng tôi chọn những người tương thích nhất.'
 				},
 				{
-					q: 'Có giá vé không?',
-					a: 'Một số buổi tụ họp có thể yêu cầu đóng góp tùy thuộc vào địa điểm, hình thức trải nghiệm hoặc đối tác hợp tác. Khách được chọn sẽ nhận được thông tin đầy đủ một cách riêng tư.'
+					q: 'Tại sao trải nghiệm lại riêng tư?',
+					a: 'Sự riêng tư tạo ra một chất lượng tương tác khác. Nó cho phép khách hiện diện hơn, cởi mở hơn và xác thực hơn, không có áp lực trình diễn hoặc văn hóa sự kiện đại chúng.'
+				},
+				{
+					q: 'Đây có chỉ dành cho người trong kinh doanh không?',
+					a: 'Không. Trong khi nhiều khách là nhà sáng lập, người vận hành, người sáng tạo và nhà đầu tư, chúng tôi cũng chào đón các cá nhân từ khách sạn, thiết kế, văn hóa, truyền thông, sức khỏe và các lĩnh vực khác.'
 				},
 				{
 					q: 'Tôi có thể đề cử ai đó không?',
-					a: 'Có. Những lời giới thiệu chu đáo được hoan nghênh. Những người xuất sắc thường quen biết những người xuất sắc.'
+					a: 'Có. Chúng tôi chào đón những đề cử chu đáo cho những cá nhân phù hợp với tinh thần và triết lý của The Invitation Asia.'
 				},
 				{
-					q: 'Quy định trang phục là gì?',
-					a: 'Thanh lịch. Tinh tế. Có chủ đích. Chúng tôi khuyến khích khách ăn mặc theo cách cảm thấy tinh tế, duyên dáng và phù hợp với bầu không khí của buổi tối.'
+					q: 'Tôi có thể mang theo người không?',
+					a: 'Việc tham dự được tuyển chọn và phê duyệt riêng lẻ trước. Nếu bạn muốn ai đó được xem xét, chúng tôi khuyến khích gửi đề cử chu đáo.'
 				},
 				{
-					q: 'Tôi có thể mang theo khách không?',
-					a: 'Việc tham dự được tuyển chọn riêng lẻ. Nếu bạn muốn ai đó được xem xét, vui lòng gửi thông tin của họ riêng để xem xét.'
+					q: 'Điện thoại có được phép không?',
+					a: 'Chúng tôi khuyến khích sự hiện diện hơn trình diễn. Một số buổi tụ họp có thể bao gồm những khoảnh khắc giới hạn hoặc không có điện thoại.'
 				},
 				{
-					q: 'Sẽ có nhiếp ảnh không?',
-					a: 'Có, có chọn lọc. Tài liệu hình ảnh của chúng tôi ưu tiên bầu không khí, kiến trúc, chuyển động và chủ nghĩa hiện thực cảm xúc hơn là phạm vi phủ sóng xâm phạm.'
+					q: 'Sẽ có chụp ảnh không?',
+					a: 'The Invitation Asia được thiết kế xung quanh sự hiện diện, sự riêng tư và tương tác xác thực. Mặc dù đôi khi có thể có ảnh chỉnh sửa giới hạn cho tài liệu thương hiệu, bầu không khí của phòng sẽ luôn được ưu tiên hơn việc tạo nội dung.'
 				},
 				{
-					q: 'Đây có phải là hoạt động kết nối không?',
-					a: 'Không theo nghĩa truyền thống. The Invitation Asia được thiết kế xung quanh những môi trường xã hội có ý nghĩa nơi kết nối xảy ra một cách tự nhiên. Căn phòng chính là chương trình.'
+					q: 'Mỗi buổi tụ họp có bao nhiêu khách?',
+					a: 'Mỗi trải nghiệm được giới hạn có chủ đích khoảng 20 khách để bảo tồn sự thân mật, chất lượng trò chuyện và tương tác có ý nghĩa.'
+				},
+				{
+					q: 'Buổi tụ họp được tổ chức ở đâu?',
+					a: 'Các buổi tụ họp được tổ chức tại các địa điểm được lựa chọn cẩn thận trên khắp châu Á, bao gồm không gian ăn tối riêng tư, địa điểm văn hóa và môi trường khách sạn boutique.'
+				},
+				{
+					q: 'Có quy định trang phục không?',
+					a: 'Chúng tôi khuyến khích trang phục thanh lịch, có chủ đích phản ánh bầu không khí của buổi tối. Tinh tế. Duyên dáng. Chu đáo.'
+				},
+				{
+					q: 'Trải nghiệm có giá bao nhiêu?',
+					a: 'Giá cả thay đổi tùy thuộc vào hình thức, địa điểm và tính chất của buổi tụ họp. Khách được chọn sẽ nhận được thông tin đầy đủ khi được mời.'
+				},
+				{
+					q: 'Điều gì xảy ra sau khi tôi đăng ký?',
+					a: 'Đơn đăng ký được xem xét cẩn thận và riêng lẻ. Những khách được chọn sẽ nhận được lời mời riêng tư với thông tin chi tiết về sự kiện, các bước tiếp theo và thông tin về buổi tụ họp.'
 				}
 			]
 		}

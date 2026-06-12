@@ -3,6 +3,7 @@ import { env } from '$env/dynamic/private';
 
 type WaitlistPayload = {
 	email: string;
+	name?: string;
 };
 
 type BasicInfo = {
@@ -163,6 +164,11 @@ async function sendApplicationConfirmation(resend: Resend, from: string, payload
 }
 
 async function sendWaitlistConfirmation(resend: Resend, from: string, payload: WaitlistPayload): Promise<void> {
+	const firstName = payload.name?.trim().split(' ')[0] || '';
+	const greeting = firstName
+		? `<p style="margin:0 0 32px;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;letter-spacing:0.01em;color:${C.smoke};">Dear ${escHtml(firstName)},</p>`
+		: '';
+
 	const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,6 +194,7 @@ async function sendWaitlistConfirmation(resend: Resend, from: string, payload: W
         <!-- Body -->
         <tr>
           <td style="padding:52px 0 48px;">
+            ${greeting}
             <h1 style="margin:0 0 28px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:400;line-height:1.2;letter-spacing:-0.015em;color:${C.obsidian};">You are<br><em>on the list.</em></h1>
             <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">Thank you for your interest in The Invitation Asia. You will be among the first to hear when our next gathering opens, and will receive early consideration for future experiences across Asia.</p>
             <p style="margin:0 0 20px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:${C.mutedText};">In the meantime, if you feel ready to apply for the current gathering, you are welcome to submit consideration at the link below.</p>

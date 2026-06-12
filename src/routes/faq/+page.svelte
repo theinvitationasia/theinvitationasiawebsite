@@ -77,7 +77,11 @@
 <main class="page">
 	<section class="content">
 		<p class="eyebrow">{$t.faq.eyebrow}</p>
-		<h1 class="title"><em>{$t.faq.titleEm}</em> {$t.faq.titleRest}</h1>
+		<h1 class="title"><em>{$t.faq.titleEm}</em>{#if $t.faq.titleRest} {$t.faq.titleRest}{/if}</h1>
+
+		{#if $t.faq.subtext}
+			<p class="subtext">{$t.faq.subtext}</p>
+		{/if}
 
 		<div class="faq-list" role="list">
 			{#each $t.faq.items as item, i (i)}
@@ -105,6 +109,10 @@
 				</div>
 			{/each}
 		</div>
+
+		{#if $t.faq.closingLine}
+			<p class="closing-line">{$t.faq.closingLine}</p>
+		{/if}
 
 		<p class="footnote">
 			{$t.faq.footnote}
@@ -154,6 +162,27 @@
 
 	.title em {
 		font-style: italic;
+	}
+
+	.subtext {
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+		color: var(--color-text-muted);
+		max-width: 56ch;
+		margin-top: calc(var(--space-2) * -1);
+	}
+
+	.closing-line {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: clamp(1.125rem, 2vw, 1.375rem);
+		line-height: var(--leading-body);
+		color: var(--color-text-muted);
+		max-width: 48ch;
+		margin-top: var(--space-5);
+		padding-top: var(--space-6);
+		border-top: 1px solid var(--color-rule);
 	}
 
 	.faq-list {
