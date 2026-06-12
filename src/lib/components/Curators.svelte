@@ -10,6 +10,12 @@
 	let introEl: HTMLElement;
 	let cardEls: HTMLElement[] = $state([]);
 
+	const photos = [
+		{ src: '/images/Celeste Team Photo.png', alt: 'Celeste Dayot' },
+		{ src: '/images/Team Photo Ami.jpeg', alt: 'Ami Ho' },
+		{ src: '/images/Team Photo Vy.jpeg', alt: 'Vy Dang' }
+	];
+
 	let ctx: gsap.Context | null = null;
 
 	const prefersReducedMotion = () =>
@@ -66,12 +72,13 @@
 		<ul class="team">
 			{#each $t.curators.team as member, i (i)}
 				<li bind:this={cardEls[i]} class="member">
-					<!--
-						PHOTO PLACEHOLDER — swap src to add team photo.
-						Recommended: square or 3:4 portrait, black and white, min 800px wide.
-						Example: src="/images/team/celeste.jpg"
-					-->
-					<div class="photo-placeholder" aria-hidden="true"></div>
+					<img
+						class="photo"
+						src={photos[i].src}
+						alt={photos[i].alt}
+						loading="lazy"
+						decoding="async"
+					/>
 
 					<div class="member-info">
 						<h3 class="member-name">{member.name}</h3>
@@ -133,13 +140,13 @@
 		gap: var(--space-6);
 	}
 
-	/* Photo placeholder — bone stone rectangle, clearly marked for swap */
-	.photo-placeholder {
+	.photo {
 		width: 100%;
 		max-width: 280px;
 		aspect-ratio: 3 / 4;
-		background: color-mix(in srgb, var(--color-stone) 40%, var(--color-bone));
-		border: 1px solid var(--color-rule);
+		object-fit: cover;
+		object-position: center top;
+		display: block;
 	}
 
 	.member-info {
@@ -189,7 +196,7 @@
 			gap: var(--space-8);
 		}
 
-		.photo-placeholder {
+		.photo {
 			flex-shrink: 0;
 			width: 200px;
 			max-width: 200px;
@@ -209,7 +216,7 @@
 			max-width: var(--container-max);
 		}
 
-		.photo-placeholder {
+		.photo {
 			width: 240px;
 			max-width: 240px;
 		}
@@ -226,7 +233,7 @@
 			gap: var(--space-5);
 		}
 
-		.photo-placeholder {
+		.photo {
 			width: 100%;
 			max-width: none;
 		}
